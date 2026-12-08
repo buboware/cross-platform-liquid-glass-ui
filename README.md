@@ -4,6 +4,7 @@
 
 Native liquid-glass UI implementations for **C11**, **C++17**, **Python (PyQt6)**, **Swift (AppKit / UIKit / SwiftUI)**, **Java (FFM)**, **TypeScript**, and **Web**.
 
+[![npm](https://img.shields.io/npm/v/prismglass.svg)](https://www.npmjs.com/package/prismglass)
 [![PyPI](https://img.shields.io/pypi/v/prismglass-native.svg)](https://pypi.org/project/prismglass-native/)
 [![License](https://img.shields.io/badge/license-MIT%20with%20Attribution-blue.svg)](LICENSE)
 [![C11](https://img.shields.io/badge/C-C11%20%2B%20OpenGL%203.2-555555.svg)](c/)
@@ -13,7 +14,7 @@ Native liquid-glass UI implementations for **C11**, **C++17**, **Python (PyQt6)*
 [![Java](https://img.shields.io/badge/Java-22%2B%20FFM-ed8b00.svg)](java/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-ESM%20%2B%20WebGL2-3178c6.svg)](ts/)
 
-[Live Demo](https://buboware.github.io/cross-platform-liquid-glass-ui/) · [PyPI](https://pypi.org/project/prismglass-native/) · [Preview](#preview) · [Bindings](#bindings) · [Controls](#controls) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Limitations](#limitations) · [License](#license)
+[Live Demo](https://buboware.github.io/cross-platform-liquid-glass-ui/) · [npm](https://www.npmjs.com/package/prismglass) · [PyPI](https://pypi.org/project/prismglass-native/) · [Preview](#preview) · [Bindings](#bindings) · [Controls](#controls) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Limitations](#limitations) · [License](#license)
 
 </div>
 
@@ -54,7 +55,7 @@ All controls inside a window share one GPU compositor and pre-filtered backdrop 
 | **Python 3.10+** | PyQt6 widgets + OpenGL 3.2 Core | `pip install prismglass-native` | [`python/`](python/README.md) |
 | **Swift 5.9+** | Metal (`MTKView`) + AppKit / UIKit / SwiftUI | Add repo URL in Xcode SPM (`Package.swift`) | [`swift/`](swift/README.md) |
 | **Java 22+** | Project Panama FFM over `libprismglass` | `cd java && make test` (no JNI glue) | [`java/`](java/README.md) |
-| **TypeScript** | Strict types + shared spring math | `ts/src/index.ts` (npm release pending) | [`ts/`](ts/README.md) |
+| **TypeScript** | Strict types + shared spring math | `npm install prismglass` (zero dependencies) | [`ts/`](ts/README.md) |
 | **Web** | WebGL2 + CSS fallback | Open `web/index.html` or `web/compose.py` | [`web/`](web/README.md) |
 
 ## Controls
@@ -91,6 +92,8 @@ auto btn = scene.button({20, 40, 140, 40}, "Save", panel.id());
 ```
 
 ### Python (PyQt6)
+
+[Python package on PyPI](https://pypi.org/project/prismglass-native/)
 
 ```sh
 python3 -m venv .venv && source .venv/bin/activate
@@ -147,7 +150,21 @@ try (PrismScene scene = new PrismScene()) {
 
 ### Web & TypeScript
 
-Open [`web/index.html`](web/index.html) or [`web/prism.html`](web/prism.html) directly in a browser, compose a smaller bundle with `web/compose.py`, or run the TypeScript package tests:
+[TypeScript package on npm](https://www.npmjs.com/package/prismglass)
+
+```sh
+npm install prismglass
+```
+
+```ts
+import { stepSpring } from "prismglass";
+
+const next = stepSpring(0, 0, 1, 1 / 60);
+```
+
+DOM control helpers require the Web runtime. See the [TypeScript docs](ts/README.md).
+
+Open [`web/index.html`](web/index.html) or [`web/prism.html`](web/prism.html) directly in a browser. From a source checkout, compose a smaller bundle or run the TypeScript package tests:
 
 ```sh
 cd ts && node --test test/dynamics.test.ts
