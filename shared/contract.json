@@ -1,0 +1,76 @@
+{
+  "version": "2.4.0",
+  "raster": {
+    "padding": 12,
+    "quality_cap": {
+      "eco": 1.0,
+      "automatic": 1.7,
+      "high": 2.0
+    },
+    "soft_divisor": 4,
+    "soft_kernel": [
+      0.0625,
+      0.125,
+      0.0625,
+      0.125,
+      0.25,
+      0.125,
+      0.0625,
+      0.125,
+      0.0625
+    ]
+  },
+  "motion": {
+    "stiffness": 300.0,
+    "damping": 26.0,
+    "max_elapsed": 0.06,
+    "position_epsilon": 0.001,
+    "velocity_epsilon": 0.01,
+    "impulse_divisor": 45.0,
+    "impulse_limit": 0.35,
+    "tap_floor": 0.16,
+    "progress_stiffness": 196,
+    "progress_damping": 28,
+    "cycle_seconds": 1.9,
+    "spinner_initial_angle_pi": 0.19,
+    "indeterminate_initial_phase": 0.16,
+    "progress_front_cycle_seconds": 1.1,
+    "bounded_clocks": true,
+    "press_wave_period_radians": "pi/3 seconds",
+    "cancel_tap_floor": false
+  },
+  "roles": {
+    "button": {
+      "inset": 3,
+      "radius": 14,
+      "shape_power": 2.1,
+      "corner_integration": 0.36
+    },
+    "panel": {
+      "inset": 3,
+      "radius": 26
+    },
+    "field": {
+      "inset": 3,
+      "radius": 12
+    },
+    "switch": {
+      "track_width": 49,
+      "track_height": 29,
+      "knob_diameter": 23,
+      "knob_inset": 3
+    },
+    "check": {
+      "side": 21,
+      "radius": 6
+    },
+    "slider": {
+      "rail_height": 6,
+      "knob_diameter": 24,
+      "end_inset": 13
+    }
+  },
+  "color_space": "Optical shader math on encoded RGBA8; premultiplied optical layer. Apple bitmap generation uses sRGB. Host-provided images must be normalized to sRGB for matched-input comparisons.",
+  "clip_rule": "outward optical bounds intersect inward clip bounds; pixel scales derived independently from rounded target width and height",
+  "scope": "Reference geometry for standard controls; platform hit areas, native fonts and compound controls can differ. Adapter geometry is not generated from this file. Common native motion: press, normalized choice, selection position, determinate progress, indeterminate progress, spinner. Web compound gestures have additional choreography."
+}

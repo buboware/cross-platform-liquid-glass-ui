@@ -1,0 +1,45 @@
+<section aria-labelledby="spatial-title" class="spatial-section" data-component="spatial" data-prism-spatial="" id="spatial">
+<div class="spatial-heading">
+<div><span class="eyebrow">A LITTLE MORE DIMENSION</span><h2 id="spatial-title">玻璃，也有第三个维度。</h2><p>换一个角度，看见厚度与光线。</p></div>
+<button class="lg-button lg-surface small spatial-export" data-glass="light" data-spatial-action="export" type="button"><svg aria-hidden="true"><use href="#i-code"></use></svg>导出空间组件</button>
+</div>
+<div aria-label="三维场景" class="spatial-presets" role="group">
+<button aria-pressed="true" class="spatial-preset" data-spatial-preset="studio" type="button"><span aria-hidden="true" class="spatial-preset-number">01</span><span>白色展台</span></button>
+<button aria-pressed="false" class="spatial-preset" data-spatial-preset="workspace" type="button"><span aria-hidden="true" class="spatial-preset-number">02</span><span>悬浮工作台</span></button>
+<button aria-pressed="false" class="spatial-preset" data-spatial-preset="anchored" type="button"><span aria-hidden="true" class="spatial-preset-number">03</span><span>物体锚定</span></button>
+<button aria-pressed="false" class="spatial-preset" data-spatial-preset="layers" type="button"><span aria-hidden="true" class="spatial-preset-number">04</span><span>前后层叠</span></button>
+</div>
+<div class="spatial-shell">
+<div class="spatial-viewbar">
+<div aria-label="空间环境" class="spatial-environments" role="group">
+<button aria-pressed="true" class="spatial-option" data-spatial-environment="white" type="button"><svg aria-hidden="true"><use href="#i-sun"></use></svg>日光</button>
+<button aria-pressed="false" class="spatial-option" data-spatial-environment="dusk" type="button"><svg aria-hidden="true"><use href="#i-moon"></use></svg>暮色</button>
+</div>
+<div aria-label="观察视角" class="spatial-views" role="group">
+<button aria-pressed="false" class="spatial-option" data-spatial-view="front" type="button">正面</button>
+<button aria-pressed="true" class="spatial-option" data-spatial-view="oblique" type="button">斜视</button>
+<button aria-pressed="false" class="spatial-option" data-spatial-view="side" type="button">侧面</button>
+</div>
+</div>
+<div class="spatial-stage" data-spatial-stage="">
+<canvas aria-describedby="spatial-help" aria-label="交互式三维液态玻璃预览。拖动转动视角，点击玻璃按钮。方向键旋转，Enter 按压主按钮，Escape 关闭空间浮窗，Home 复位视角。" class="spatial-canvas" data-spatial-canvas="" role="group" tabindex="0">三维液态玻璃空间预览。下方按钮可操作场景。</canvas>
+<div class="spatial-fallback" data-spatial-fallback="" hidden="">
+<div aria-hidden="true" class="spatial-fallback-art"><div class="spatial-fallback-orb"></div><div class="spatial-fallback-pane"><span>PRISM / SPACE</span><strong>留一点空间。</strong><div class="spatial-fallback-line"></div><div class="spatial-fallback-line short"></div><div class="spatial-fallback-button">继续 <span>↗</span></div></div><div class="spatial-fallback-chip">一点新的想法</div></div>
+<div class="spatial-fallback-copy"><strong>静态材质预览</strong><p>当前浏览器未启用三维渲染。</p></div>
+</div>
+</div>
+<div class="spatial-caption"><p id="spatial-help"><svg aria-hidden="true"><use href="#i-drag"></use></svg><span>拖动视角 · 点击玻璃控件</span></p><span aria-atomic="true" aria-live="polite" class="spatial-status" data-spatial-status="" role="status">白色展台</span></div>
+</div>
+<div class="spatial-controls">
+<div aria-label="空间材质参数" class="spatial-adjustments">
+<label class="spatial-adjustment"><span class="spatial-control-label">厚度</span><span class="spatial-range"><span aria-hidden="true">薄</span><span class="lg-range-wrap"><span class="range-rail"><span class="range-fill"></span></span><span aria-hidden="true" class="range-thumb lg-surface"></span><input aria-label="玻璃厚度" data-spatial-thickness="" max="1.5" min="0.65" step="0.01" type="range" value="1"/></span><span aria-hidden="true">厚</span></span></label>
+<label class="spatial-adjustment"><span class="spatial-control-label">散射</span><span class="spatial-range"><span aria-hidden="true">清透</span><span class="lg-range-wrap"><span class="range-rail"><span class="range-fill"></span></span><span aria-hidden="true" class="range-thumb lg-surface"></span><input aria-label="玻璃散射" data-spatial-frost="" max="0.45" min="0" step="0.01" type="range" value="0.18"/></span><span aria-hidden="true">柔雾</span></span></label>
+<label class="spatial-adjustment" data-spatial-explode-control="" hidden=""><span class="spatial-control-label">层间距</span><span class="spatial-range"><span aria-hidden="true">收拢</span><span class="lg-range-wrap"><span class="range-rail"><span class="range-fill"></span></span><span aria-hidden="true" class="range-thumb lg-surface"></span><input aria-label="三维玻璃层间距" data-spatial-explode="" max="1" min="0" step="0.01" type="range" value="0.35"/></span><span aria-hidden="true">展开</span></span></label>
+</div>
+<div class="spatial-actions">
+<button class="lg-button lg-surface small" data-glass="light" data-spatial-action="press" type="button"><svg aria-hidden="true"><use href="#i-play"></use></svg>按压演示</button>
+<button aria-pressed="false" class="lg-button lg-surface small" data-glass="light" data-spatial-action="open" type="button"><svg aria-hidden="true"><use href="#i-square"></use></svg><span data-spatial-open-label="">空间浮窗</span></button>
+<button class="lg-button lg-surface small" data-glass="light" data-spatial-action="reset" type="button"><svg aria-hidden="true"><use href="#i-reset"></use></svg>复位</button>
+</div>
+</div>
+</section>

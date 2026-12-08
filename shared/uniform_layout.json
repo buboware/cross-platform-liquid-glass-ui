@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "stride_bytes": 16,
+  "byte_count": 704,
+  "uniforms": [
+    {
+      "name": "uCarrierRect",
+      "type": "vec4",
+      "slot": 0,
+      "offset_bytes": 0,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uCarrierScale",
+      "type": "vec4",
+      "slot": 1,
+      "offset_bytes": 16,
+      "default": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "uInteriorSurface",
+      "type": "float",
+      "slot": 2,
+      "offset_bytes": 32,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uViewport",
+      "type": "vec2",
+      "slot": 3,
+      "offset_bytes": 48,
+      "default": [
+        900,
+        720,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uRect",
+      "type": "vec4",
+      "slot": 4,
+      "offset_bytes": 64,
+      "default": [
+        40,
+        40,
+        180,
+        44
+      ]
+    },
+    {
+      "name": "uTint",
+      "type": "vec3",
+      "slot": 5,
+      "offset_bytes": 80,
+      "default": [
+        0.82,
+        0.84,
+        0.87,
+        0
+      ]
+    },
+    {
+      "name": "uRadius",
+      "type": "float",
+      "slot": 6,
+      "offset_bytes": 96,
+      "default": [
+        22,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uDepth",
+      "type": "float",
+      "slot": 7,
+      "offset_bytes": 112,
+      "default": [
+        1.1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uRearRatio",
+      "type": "float",
+      "slot": 8,
+      "offset_bytes": 128,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uRefraction",
+      "type": "float",
+      "slot": 9,
+      "offset_bytes": 144,
+      "default": [
+        1.2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uDispersion",
+      "type": "float",
+      "slot": 10,
+      "offset_bytes": 160,
+      "default": [
+        0.58,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uRoughness",
+      "type": "float",
+      "slot": 11,
+      "offset_bytes": 176,
+      "default": [
+        0.23,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSurfaceFinish",
+      "type": "vec3",
+      "slot": 12,
+      "offset_bytes": 192,
+      "default": [
+        1,
+        0.012,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uThinSurface",
+      "type": "float",
+      "slot": 13,
+      "offset_bytes": 208,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uNestedSurface",
+      "type": "float",
+      "slot": 14,
+      "offset_bytes": 224,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uIdentityFinish",
+      "type": "vec3",
+      "slot": 15,
+      "offset_bytes": 240,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uMaterial",
+      "type": "float",
+      "slot": 16,
+      "offset_bytes": 256,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uDark",
+      "type": "float",
+      "slot": 17,
+      "offset_bytes": 272,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uPaper",
+      "type": "float",
+      "slot": 18,
+      "offset_bytes": 288,
+      "default": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uActive",
+      "type": "float",
+      "slot": 19,
+      "offset_bytes": 304,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uOpacity",
+      "type": "float",
+      "slot": 20,
+      "offset_bytes": 320,
+      "default": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSpinner",
+      "type": "vec3",
+      "slot": 21,
+      "offset_bytes": 336,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSpinnerMorph",
+      "type": "vec3",
+      "slot": 22,
+      "offset_bytes": 352,
+      "default": [
+        4.77,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uProgress",
+      "type": "vec4",
+      "slot": 23,
+      "offset_bytes": 368,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uProgressMotion",
+      "type": "vec2",
+      "slot": 24,
+      "offset_bytes": 384,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uEdgeSoftness",
+      "type": "float",
+      "slot": 25,
+      "offset_bytes": 400,
+      "default": [
+        0.24,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uFluid",
+      "type": "vec4",
+      "slot": 26,
+      "offset_bytes": 416,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uTouch",
+      "type": "vec2",
+      "slot": 27,
+      "offset_bytes": 432,
+      "default": [
+        0.5,
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uVelocity",
+      "type": "vec2",
+      "slot": 28,
+      "offset_bytes": 448,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uTilt",
+      "type": "vec2",
+      "slot": 29,
+      "offset_bytes": 464,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uShapePower",
+      "type": "vec2",
+      "slot": 30,
+      "offset_bytes": 480,
+      "default": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uCornerIntegration",
+      "type": "float",
+      "slot": 31,
+      "offset_bytes": 496,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uTrackPass",
+      "type": "float",
+      "slot": 32,
+      "offset_bytes": 512,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uVeilPass",
+      "type": "float",
+      "slot": 33,
+      "offset_bytes": 528,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uVeilStrength",
+      "type": "float",
+      "slot": 34,
+      "offset_bytes": 544,
+      "default": [
+        1.3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSubstrateRect",
+      "type": "vec4",
+      "slot": 35,
+      "offset_bytes": 560,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSubstrateShape",
+      "type": "vec2",
+      "slot": 36,
+      "offset_bytes": 576,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSubstrateTrack",
+      "type": "vec4",
+      "slot": 37,
+      "offset_bytes": 592,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uSubstrateFill",
+      "type": "vec4",
+      "slot": 38,
+      "offset_bytes": 608,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uOpticalShape",
+      "type": "vec4",
+      "slot": 39,
+      "offset_bytes": 624,
+      "default": [
+        0.23,
+        0.48,
+        0.26,
+        0.12
+      ]
+    },
+    {
+      "name": "uRenderQuality",
+      "type": "float",
+      "slot": 40,
+      "offset_bytes": 640,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uPadding",
+      "type": "float",
+      "slot": 41,
+      "offset_bytes": 656,
+      "default": [
+        12,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uPatchPass",
+      "type": "float",
+      "slot": 42,
+      "offset_bytes": 672,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "uPatchRect",
+      "type": "vec4",
+      "slot": 43,
+      "offset_bytes": 688,
+      "default": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "textures": {
+    "uBackdrop": 0,
+    "uSoft": 1,
+    "uCarrier": 2
+  },
+  "metal_buffer_index": 0,
+  "metal_sampler_index": 0,
+  "vertex_count": 6,
+  "coordinate_origin": "top-left logical pixels"
+}

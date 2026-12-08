@@ -1,0 +1,26 @@
+# Build & IDE artifacts
+build/
+.build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.a
+*.so
+*.dylib
+*.air
+*.bmp
+*.log
+
+# Virtualenvs & local outputs
+.venv/
+venv/
+.DS_Store
+*.swp
+c/build/
+cpp/build/
+java/build/
+ts/dist/
+web/out.html

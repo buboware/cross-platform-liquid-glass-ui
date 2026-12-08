@@ -1,0 +1,160 @@
+{
+  "control": {
+    "heightRatio": 0.2,
+    "shoulderRatio": 0.46,
+    "crownStrength": 0.22,
+    "rearRatio": 0.12
+  },
+  "card": {
+    "heightRatio": 0.025,
+    "shoulderRatio": 0.11,
+    "crownStrength": 0.025,
+    "rearRatio": 0.1
+  },
+  "panel": {
+    "heightRatio": 0.018,
+    "shoulderRatio": 0.1,
+    "crownStrength": 0.018,
+    "rearRatio": 0.08
+  },
+  "progress": {
+    "heightRatio": 0.16,
+    "shoulderRatio": 0.29,
+    "crownStrength": 0.12,
+    "rearRatio": 0.22
+  },
+  "data-row": {
+    "heightRatio": 0.045,
+    "shoulderRatio": 0.17,
+    "crownStrength": 0.025,
+    "rearRatio": 0.06
+  },
+  "data-sort": {
+    "heightRatio": 0.09,
+    "shoulderRatio": 0.22,
+    "crownStrength": 0.065,
+    "rearRatio": 0.12
+  },
+  "badge": {
+    "heightRatio": 0.13,
+    "shoulderRatio": 0.28,
+    "crownStrength": 0.12,
+    "rearRatio": 0.18
+  },
+  "badge-light": {
+    "heightRatio": 0.13,
+    "shoulderRatio": 0.28,
+    "crownStrength": 0.12,
+    "rearRatio": 0.18
+  },
+  "avatar": {
+    "heightRatio": 0.15,
+    "shoulderRatio": 0.32,
+    "crownStrength": 0.12,
+    "rearRatio": 0.18
+  },
+  "avatar-light": {
+    "heightRatio": 0.15,
+    "shoulderRatio": 0.32,
+    "crownStrength": 0.12,
+    "rearRatio": 0.18
+  },
+  "chip": {
+    "heightRatio": 0.125,
+    "shoulderRatio": 0.44,
+    "crownStrength": 0.16,
+    "rearRatio": 0.16
+  },
+  "chip-light": {
+    "heightRatio": 0.125,
+    "shoulderRatio": 0.44,
+    "crownStrength": 0.16,
+    "rearRatio": 0.16
+  },
+  "light": {
+    "heightRatio": 0.2,
+    "shoulderRatio": 0.46,
+    "crownStrength": 0.22,
+    "rearRatio": 0.12
+  },
+  "field": {
+    "heightRatio": 0.095,
+    "shoulderRatio": 0.4,
+    "crownStrength": 0.055,
+    "rearRatio": 0.08
+  },
+  "button-text": {
+    "heightRatio": 0.23,
+    "shoulderRatio": 0.48,
+    "crownStrength": 0.26,
+    "rearRatio": 0.12
+  },
+  "button-icon": {
+    "heightRatio": 0.24,
+    "shoulderRatio": 0.48,
+    "crownStrength": 0.25,
+    "rearRatio": 0.12
+  },
+  "button-text-light": {
+    "heightRatio": 0.23,
+    "shoulderRatio": 0.48,
+    "crownStrength": 0.26,
+    "rearRatio": 0.12,
+    "depth": 0.94,
+    "reflection": 1.0,
+    "scattering": 0.02,
+    "edge": 0.28,
+    "motion": 0.86,
+    "interior": 1,
+    "opacity": 1
+  },
+  "button-icon-light": {
+    "heightRatio": 0.24,
+    "shoulderRatio": 0.48,
+    "crownStrength": 0.25,
+    "rearRatio": 0.12,
+    "depth": 1.1223344557,
+    "reflection": 1.02,
+    "scattering": 0.018,
+    "edge": 0.25,
+    "motion": 1.0,
+    "interior": 1,
+    "opacity": 1
+  },
+  "button-close": {
+    "heightRatio": 0.15,
+    "shoulderRatio": 0.44,
+    "crownStrength": 0.16,
+    "rearRatio": 0.18
+  },
+  "interior-choice": {
+    "heightRatio": 0.2,
+    "shoulderRatio": 0.46,
+    "crownStrength": 0.22,
+    "rearRatio": 0.12
+  },
+  "selector": {
+    "heightRatio": 0.2,
+    "shoulderRatio": 0.46,
+    "crownStrength": 0.22,
+    "rearRatio": 0.12
+  },
+  "action": {
+    "heightRatio": 0.23,
+    "shoulderRatio": 0.48,
+    "crownStrength": 0.26,
+    "rearRatio": 0.12
+  },
+  "segment": {
+    "heightRatio": 0.15,
+    "shoulderRatio": 0.44,
+    "crownStrength": 0.16,
+    "rearRatio": 0.2
+  },
+  "button-icon-round": {
+    "heightRatio": 0.24,
+    "shoulderRatio": 0.48,
+    "crownStrength": 0.25,
+    "rearRatio": 0.12
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "version": "2.6.0",
+  "raster": {
+    "padding": 12,
+    "quality_cap": {
+      "eco": 1.0,
+      "automatic": 1.7,
+      "high": 2.0
+    },
+    "soft_divisor": 4,
+    "soft_kernel": [
+      0.0625,
+      0.125,
+      0.0625,
+      0.125,
+      0.25,
+      0.125,
+      0.0625,
+      0.125,
+      0.0625
+    ]
+  },
+  "motion": {
+    "stiffness": 300.0,
+    "damping": 26.0,
+    "max_elapsed": 0.06,
+    "position_epsilon": 0.001,
+    "velocity_epsilon": 0.01,
+    "tap_floor": 0.16,
+    "progress_stiffness": 196,
+    "progress_damping": 28,
+    "cycle_seconds": 1.9,
+    "spinner_initial_angle_pi": 0.19,
+    "indeterminate_initial_phase": 0.16,
+    "progress_front_cycle_seconds": 1.1,
+    "cancel_tap_floor": false,
+    "jelly": {
+      "stiffness": 395,
+      "damping": 15.5,
+      "elasticity": 1.05,
+      "max_elapsed": 0.032,
+      "max_substep": 0.012,
+      "integrator": "semi-implicit Euler, identical to reference",
+      "press_target": 0.92,
+      "press_wave": 0.55,
+      "release_wave": 0.92,
+      "release_wave_velocity": -3.4,
+      "squeeze_target": 0.068,
+      "release_squeeze_velocity": -0.62,
+      "lift_target": -1.8,
+      "release_lift_velocity": 3,
+      "nested_multiplier": 0.32,
+      "field_multiplier": 0.28,
+      "scale_y": "1/(1+.96*squeeze)",
+      "reflection_stiffness": 240,
+      "reflection_damping": 17.5,
+      "settle_watchdog": 1.7
+    },
+    "press_uniform": "independent press/wave/phase/stretch channels, multiplied by material response",
+    "bounded_continuous_clocks": true,
+    "wave_phase": "gesture elapsed seconds, reset on press/release; no modulo wrap; settles after release",
+    "legacy_scalar_scope": "stiffness/damping/max_elapsed fields describe retained scalar helpers, not the 2.5 jelly press",
+    "switch_position": {
+      "stiffness": 410,
+      "damping": 24,
+      "drag_stiffness": 640,
+      "drag_damping": 34
+    },
+    "segment_position": {
+      "stiffness": 315,
+      "damping": 18
+    }
+  },
+  "roles": {
+    "button": {
+      "inset": 3,
+      "radius": 14,
+      "shape_power": 2.0,
+      "corner_integration": 0.28,
+      "reference_css": "final .lg-button:not(.icon-only) override; small=11px"
+    },
+    "panel": {
+      "inset": 3,
+      "radius": 26
+    },
+    "field": {
+      "inset": 3,
+      "radius": 12
+    },
+    "switch": {
+      "track_width": 49,
+      "track_height": 29,
+      "knob_diameter": 23,
+      "knob_inset": 3
+    },
+    "check": {
+      "side": 21,
+      "radius": 6
+    },
+    "slider": {
+      "rail_height": 6,
+      "knob_diameter": 24,
+      "end_inset": 13
+    }
+  },
+  "color_space": "Optical shader math on encoded RGBA8; premultiplied optical layer. Apple bitmap generation uses sRGB. Host-provided images must be normalized to sRGB for matched-input comparisons.",
+  "clip_rule": "outward optical bounds intersect inward clip bounds; pixel scales derived independently from rounded target width and height",
+  "scope": "Accepted 2.5 optics and event-driven jelly retained without changes. 2.6 optimizes native rendering and submission. OS fonts, input, and compound behavior remain platform specific.",
+  "reference": {
+    "file": "Web/Prism.html",
+    "sha256": "681dc2dcf467344541ff8dbbefe0c81822f4b2e9b61495d2a72f1e9e18adf685",
+    "optics": "unchanged closed-volume optical equations",
+    "interaction": "HTML buttonSpring/pressButton/stepReflection, native control events"
+  }
+}

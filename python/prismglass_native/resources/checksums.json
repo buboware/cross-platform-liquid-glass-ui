@@ -1,0 +1,23 @@
+{
+  "source/native_assembled.frag": "07dabe45339452315c84e60edd1ca28615508d7e9b41595b22a8c661145e240a",
+  "source/native_profiles.json": "f90524a264ac228d1933614a0122ee6a9cfbb6aafaa5f41f292569d27426dc4a",
+  "source/native_surface.glsl": "1f46085c31538ca6df334b20cfbd0c6ca3da9971d2b82143789338d79d40d9ac",
+  "source/original_webgl.frag": "c0d1926de3e99bf5f947f6b08f5547932a23ca0fcba745e268d5a8e9cac621ff",
+  "source/original_webgl.vert": "6d114e15b697210b8bf4da78972cf1b5408050b47abccc858c18b2786352139e",
+  "source/provenance.json": "d97392c003bf4f534aff1ecdfd4146066440ba9c7db73e36d916acec54e83cba",
+  "shaders/background.frag": "bb8f5229a8d50df392f47e7750d81dc90ed0d9818e4447d7e4e0af146ff3533c",
+  "shaders/background.vert": "b55729d51009b361dde9f712a8f6ee0553c2b2d3366cba860a4771e59bcb5d34",
+  "shaders/copy.frag": "e041d3903fe72db032adbec689e3f4e6884bfa1fa5e90664f8b9be0125a2590d",
+  "shaders/copy.vert": "c348474ce6e18ddd3c26843684f0267c5b9f02fa78a3564ed06e9852dd32db81",
+  "shaders/prism.frag": "7a72c6ace2b9d0e0525d8e1621c91b612afac04846767a1a9c32650506e37c15",
+  "shaders/prism.metal": "16e30894a9e5cc78c746a2f591880978cff8ae316e85e81de0885eeb57a4ed15",
+  "shaders/prism.vert": "8379f3d833d75a4bf1a680cc6546790e37584da3aec172e7f92b31d3289d5248",
+  "shaders/prism_reference.frag": "6e05d0fdb81d8dd6a5035032130671a900203590195af30a2b20d4666683d3a4",
+  "shaders/prism_reference.vert": "8379f3d833d75a4bf1a680cc6546790e37584da3aec172e7f92b31d3289d5248",
+  "assets/garden.png": "56329d1b3953635c759a77c8a584b4fb1d94ea80fccf2281137e9b6e7dbff3db",
+  "assets/garden.webp": "9a81cb5e1fc413cee13f95ef856babacbccf0f0f8a053d02723cf4eac108f632",
+  "uniform_layout.json": "91fa368f663744204afaf382e8620878c528233b9f20daaeacb9df8311b563f0",
+  "materials.json": "32dfca254d18f818521afd564a967d338f20aa309a4293f24f2426c541e73587",
+  "profiles.json": "47bd4b1afbce4036ba2ccbfa9d913a0e3e8d0f2eb73993006cd313ab4140191a",
+  "contract.json": "0108cb20c5cbddf6cdda1847a02b9c3b05a502a35303eafea5663a93b157a25b"
+}

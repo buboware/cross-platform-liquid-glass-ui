@@ -1,0 +1,32 @@
+{
+  "name": "prismglass",
+  "version": "2.4.0",
+  "description": "Typed TypeScript optical spring dynamics and Web control helpers for Cross-Platform Liquid Glass UI",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "keywords": [
+    "liquid-glass",
+    "ui",
+    "webgl",
+    "spring-physics",
+    "cross-platform"
+  ],
+  "homepage": "https://buboware.github.io/cross-platform-liquid-glass-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buboware/cross-platform-liquid-glass-ui.git",
+    "directory": "ts"
+  },
+  "scripts": {
+    "test": "node --test test/dynamics.test.ts"
+  },
+  "license": "MIT"
+}
