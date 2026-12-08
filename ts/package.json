@@ -3,14 +3,20 @@
   "version": "2.4.0",
   "description": "Typed TypeScript optical spring dynamics and Web control helpers for Cross-Platform Liquid Glass UI",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
   "files": [
+    "dist/",
     "src/",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "keywords": [
     "liquid-glass",
@@ -26,7 +32,12 @@
     "directory": "ts"
   },
   "scripts": {
-    "test": "node --test test/dynamics.test.ts"
+    "test": "node --test test/dynamics.test.ts",
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
 }

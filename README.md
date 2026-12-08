@@ -21,8 +21,22 @@ Native liquid-glass UI implementations for **C11**, **C++17**, **Python (PyQt6)*
 ## Preview
 
 <p align="center">
-  <img src="docs/motion-demo.gif" alt="Interactive liquid glass controls: segmented tabs, switches, buttons, fields, sliders, and navigation" width="90%">
+  <img src="docs/motion-demo.gif" alt="Liquid glass controls on a garden backdrop, with slow tab dragging, toggle and button interactions" width="100%">
 </p>
+
+Drag a selection, hold a button, or slide a thumb. The glass stretches under your pointer, bends the backdrop, and settles on release.
+
+| Drag to select | Press and release |
+|:---:|:---:|
+| ![Segmented selection lens expanding during a drag and settling into the next tab](docs/segmented-drag.gif) | ![Glass button press and favorite button spring response](docs/button-press.gif) |
+| The selection lens lifts and widens as it moves. | Buttons compress on press, then spring back. |
+
+| Slide to adjust | Toggle a switch |
+|:---:|:---:|
+| ![Refractive glass slider thumb following a slow drag](docs/slider-drag.gif) | ![Glass switch knob stretching and settling between on and off](docs/switch-toggle.gif) |
+| The thumb refracts the image beneath it. | A soft track, a clear lens, and a short return. |
+
+These recordings use the Web implementation on the garden backdrop, with slow motion enabled to show the deformation. [Try the controls live →](https://buboware.github.io/cross-platform-liquid-glass-ui/)
 
 ## Overview
 
@@ -36,10 +50,10 @@ All controls inside a window share one GPU compositor and pre-filtered backdrop 
 |---|---|---|---|
 | **C11** | OpenGL 3.2 Core + `pg_scene` | Root `CMakeLists.txt` or `cd c && make` | [`c/`](c/README.md) |
 | **C++17** | Header-only RAII over `libprismglass` | Include `cpp/include/prismglass.hpp` or CMake | [`cpp/`](cpp/README.md) |
-| **Python 3.10+** | PyQt6 widgets + OpenGL 3.2 Core | `pip install -e ./python` | [`python/`](python/README.md) |
+| **Python 3.10+** | PyQt6 widgets + OpenGL 3.2 Core | `pip install prismglass-native` | [`python/`](python/README.md) |
 | **Swift 5.9+** | Metal (`MTKView`) + AppKit / UIKit / SwiftUI | Add repo URL in Xcode SPM (`Package.swift`) | [`swift/`](swift/README.md) |
 | **Java 22+** | Project Panama FFM over `libprismglass` | `cd java && make test` (no JNI glue) | [`java/`](java/README.md) |
-| **TypeScript** | Strict types + shared spring math | `ts/src/index.ts` (zero dependencies) | [`ts/`](ts/README.md) |
+| **TypeScript** | Strict types + shared spring math | `npm install prismglass` (zero dependencies) | [`ts/`](ts/README.md) |
 | **Web** | WebGL2 + CSS fallback | Open `web/index.html` or `web/compose.py` | [`web/`](web/README.md) |
 
 ## Controls

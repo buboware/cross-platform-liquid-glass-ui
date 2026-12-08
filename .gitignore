@@ -24,3 +24,6 @@ cpp/build/
 java/build/
 ts/dist/
 web/out.html
+
+# JavaScript dependencies
+node_modules/

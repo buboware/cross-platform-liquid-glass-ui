@@ -9,13 +9,15 @@ Requires Python 3.10+ and desktop OpenGL 3.2 core support.
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
-python3 demo.py
+pip install prismglass-native
+prism-native-demo
 ```
 
 On Windows, activate with `.venv\Scripts\activate`.
 
-Available examples and diagnostics:
+[Interactive Web demo](https://buboware.github.io/cross-platform-liquid-glass-ui/) · [Control gallery](https://github.com/buboware/cross-platform-liquid-glass-ui#preview)
+
+From a source checkout, use `pip install -e .` to run the examples and diagnostics:
 
 ```sh
 python3 demo.py --scene garden

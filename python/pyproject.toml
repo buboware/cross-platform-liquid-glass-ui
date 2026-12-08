@@ -24,6 +24,9 @@ Repository = "https://github.com/buboware/cross-platform-liquid-glass-ui"
 [project.scripts]
 prism-native-demo = "prismglass_native.gallery:main"
 
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["prismglass_native*"]
