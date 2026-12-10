@@ -108,10 +108,13 @@ from prismglass_native import GlassScene, GlassButton, GlassSlider, ensure_surfa
 
 ensure_surface_format()
 app = QApplication(sys.argv)
-scene = GlassScene(background="garden")
-layout = QVBoxLayout(scene.content)
+scene = GlassScene(scene="garden")
+layout = QVBoxLayout(scene)
 layout.addWidget(GlassButton("Apply"))
-layout.addWidget(GlassSlider(0, 100, 64))
+slider = GlassSlider()
+slider.setRange(0, 100)
+slider.setValue(64)
+layout.addWidget(slider)
 scene.show()
 sys.exit(app.exec())
 ```

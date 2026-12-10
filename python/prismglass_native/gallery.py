@@ -299,7 +299,7 @@ class Gallery(GlassScene):
         body.addWidget(label("粗糙度：改变真实场景采样的柔化程度", 9, wrap=True))
         roughness = GlassSlider()
         roughness.setRange(0, 70)
-        roughness.setValue(23)
+        roughness.setValue(round(self.options["roughness"] * 100))
         roughness.valueChanged.connect(lambda v: self.set_material(roughness=v/100))
         body.addWidget(roughness)
         stepper = GlassStepper()

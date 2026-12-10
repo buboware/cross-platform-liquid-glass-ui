@@ -197,6 +197,24 @@ class NativeWidgetTests(unittest.TestCase):
         self.assertEqual(tabs.currentIndex(), 1)
         self.assertEqual(len(signal), 1)
 
+    def test_tabs_drag_previews_and_commits_once(self):
+        tabs = self.show(GlassTabs(["Day", "Week", "Month"]))
+        signal = QSignalSpy(tabs.currentChanged)
+        start, middle, last = [tabs.tabRect(i).center() for i in range(3)]
+        QTest.mousePress(tabs, Qt.MouseButton.LeftButton, pos=start)
+        QTest.mouseMove(tabs, middle)
+        self.assertEqual(tabs.currentIndex(), 0)
+        self.assertGreater(tabs._surfaces()[1].rect.center().x(), start.x())
+        self.app.sendEvent(tabs, QEvent(QEvent.Type.UngrabMouse))
+        QTest.mouseRelease(tabs, Qt.MouseButton.LeftButton, pos=middle)
+        self.assertEqual(tabs.currentIndex(), 0)
+        self.assertEqual(len(signal), 0)
+        QTest.mousePress(tabs, Qt.MouseButton.LeftButton, pos=start)
+        QTest.mouseMove(tabs, last)
+        QTest.mouseRelease(tabs, Qt.MouseButton.LeftButton, pos=last)
+        self.assertEqual(tabs.currentIndex(), 2)
+        self.assertEqual(len(signal), 1)
+
     def test_progress_and_spinner_have_no_widget_timers(self):
         progress = self.show(GlassProgressBar())
         progress.setRange(0, 200)

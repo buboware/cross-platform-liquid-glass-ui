@@ -3,8 +3,9 @@
   "uniform_count": 44,
   "profiles": 24,
   "sources": {
+    "materials.json": "73e7be53499a250385ef5f88955cfb02dc8b55c82551238db5e3f455d165dd6d",
     "profiles.json": "47bd4b1afbce4036ba2ccbfa9d913a0e3e8d0f2eb73993006cd313ab4140191a",
-    "uniform_layout.json": "91fa368f663744204afaf382e8620878c528233b9f20daaeacb9df8311b563f0",
+    "uniform_layout.json": "f8e7f92d9670f9efb1531fb57c66d5b4bba01db62810cf2b3cad422698c45e01",
     "shaders/prism.vert": "8379f3d833d75a4bf1a680cc6546790e37584da3aec172e7f92b31d3289d5248",
     "shaders/prism.frag": "7a72c6ace2b9d0e0525d8e1621c91b612afac04846767a1a9c32650506e37c15",
     "shaders/copy.vert": "c348474ce6e18ddd3c26843684f0267c5b9f02fa78a3564ed06e9852dd32db81",

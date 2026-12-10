@@ -27,3 +27,6 @@ web/out.html
 
 # JavaScript dependencies
 node_modules/
+
+# Local demo video
+/docs/local-video/

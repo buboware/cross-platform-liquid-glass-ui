@@ -1,5 +1,6 @@
 #include "pg_internal.h"
 #include "pg_dynamics.h"
+#include "prism_material_defaults.h"
 #include <math.h>
 #include <float.h>
 #include <stdlib.h>
@@ -70,7 +71,7 @@ static void action(pg_scene *s, pg_id id, pg_action event) {
     if (s->host.action) { s->in_callback++; s->host.action(s->host.user, id, event); s->in_callback--; }
 }
 double _pg_visual_target(const pg_node *n) {
-    if(n->kind==PG_SEGMENTED)return n->value;
+    if(n->kind==PG_SEGMENTED)return n->segment_dragging?n->segment_preview:n->value;
     double span=(double)n->maximum-(double)n->minimum;
     return span>0?pg_clamp(((double)n->value-n->minimum)/span,0,1):0;
 }
@@ -95,6 +96,9 @@ static int focusable(const pg_node *n) { return n->kind != PG_PANEL && n->kind !
 static int alive_visible(const pg_node *n) { return n && n->visible && !n->disabled && focusable(n); }
 static int cancel_press(pg_node *n) {
     if(!n)return 0;int changed=n->target!=0||n->press!=0||n->press_velocity!=0;
+    if(n->segment_dragging){
+        n->segment_dragging=0;n->display=n->value;n->display_velocity=0;changed=1;
+    }
     n->target=n->press=n->press_velocity=0;n->phase=0;return changed;
 }
 /* Reconcile only when there is an active input owner. Bulk layout with no
@@ -116,7 +120,8 @@ pg_scene *pg_scene_create(const pg_host *host) {
     pg_scene *s = (pg_scene *)calloc(1, sizeof(*s)); if (!s) return NULL;
     if (host) s->host = *host;
     s->first=s->last=PG_NONE; s->width=900; s->height=720;
-    s->refraction=1.2f; s->dispersion=.58f; s->roughness=.23f; s->depth=1.1f;
+    s->refraction=PG_DEFAULT_REFRACTION; s->dispersion=PG_DEFAULT_DISPERSION;
+    s->roughness=PG_DEFAULT_ROUGHNESS; s->depth=PG_DEFAULT_DEPTH;
     s->quality=PG_BALANCED; s->geometry_dirty=1; s->revision=1;
     return s;
 }
@@ -357,13 +362,33 @@ static void slide_pointer(pg_scene *s, pg_id id, float x) {
     else if(n->step>0)value=n->minimum+round((value-n->minimum)/n->step)*n->step;
     pg_control_set_value(s,id,(float)pg_clamp(value,n->minimum,n->maximum));
 }
+static void move_segment(pg_scene *s, pg_node *n, float x, float y, int over_control) {
+    double relative=(double)x-n->absolute.x;
+    double width=n->absolute.w;
+    double dx=fabs(relative-n->touch_x*width);
+    double dy=fabs((double)y-n->absolute.y-n->touch_y*n->absolute.h);
+    if(!n->segment_dragging && dy>fmax(8,dx)){
+        cancel_captures(s);
+        return;
+    }
+    if(width<=0 || (!n->segment_dragging && dx<=6)){
+        set_press(s,n,over_control ? 1 : 0);
+        return;
+    }
+    double preview=pg_clamp(relative/width*n->segment_count-.5,0,n->maximum);
+    if(!n->segment_dragging || n->segment_preview!=preview){
+        n->segment_dragging=1;n->segment_preview=preview;
+        sync_value(s,n);dirty(s,0);
+    }
+    set_press(s,n,1);
+}
 static void activate(pg_scene *s, pg_id id, float x) {
     pg_node *n=_pg_node(s,id); if (!alive_visible(n)) return;
     if (n->kind==PG_TOGGLE || n->kind==PG_CHECKBOX) pg_control_set_value(s,id,1-n->value);
     else if (n->kind==PG_RADIO) pg_control_set_value(s,id,1);
     else if (n->kind==PG_SEGMENTED) {
-        float at=(x-n->absolute.x)/fmaxf(n->absolute.w,1);
-        pg_control_set_value(s,id,floorf(at*n->segment_count));
+        double at=pg_clamp(((double)x-n->absolute.x)/fmaxf(n->absolute.w,1),0,1);
+        pg_control_set_value(s,id,(float)floor(at*n->segment_count));
     }
     if (n->kind!=PG_SLIDER && n->kind!=PG_FIELD) action(s,id,PG_ACTIVATED);
 }
@@ -390,6 +415,7 @@ int pg_scene_event(pg_scene *s, const pg_event *e) {
             for (size_t j=0; j<s->visible_count; j++) { uint32_t i=s->visible[j]; pg_node *n=&s->nodes[i]; int h=_pg_id(s,i)==hit; if (n->hovered!=h) { n->hovered=h; changed=1; } }
             pg_node *n=_pg_node(s,s->capture);
             if (n && n->kind==PG_SLIDER) slide_pointer(s,s->capture,e->x);
+            else if (alive_visible(n) && n->kind==PG_SEGMENTED) move_segment(s,n,e->x,e->y,hit==s->capture);
             else if (n) set_press(s,n,hit==s->capture ? 1 : 0);
             if (changed) dirty(s,0); return hit || s->capture;
         }
@@ -402,8 +428,14 @@ int pg_scene_event(pg_scene *s, const pg_event *e) {
             n->touch_x=clampf((e->x-n->absolute.x)/fmaxf(1,n->absolute.w),0,1); n->touch_y=clampf((e->y-n->absolute.y)/fmaxf(1,n->absolute.h),0,1);
             set_press(s,n,1); if (n->kind==PG_SLIDER) slide_pointer(s,hit,e->x); return 1;
         }
-        pg_id captured=s->capture; pg_node *n=_pg_node(s,captured);if(n&&n->kind==PG_SLIDER&&alive_visible(n))slide_pointer(s,captured,e->x);s->capture=0; set_press(s,n,0);
-        if (captured && captured==hit) activate(s,captured,e->x); return captured!=0;
+        pg_id captured=s->capture; pg_node *n=_pg_node(s,captured);
+        if(alive_visible(n)&&n->kind==PG_SLIDER)slide_pointer(s,captured,e->x);
+        int dragged=alive_visible(n)&&n->segment_dragging;
+        if(n)n->segment_dragging=0;
+        s->capture=0; set_press(s,n,0);
+        if(captured&&(captured==hit||dragged))activate(s,captured,e->x);
+        if(dragged)sync_value(s,n);
+        return captured!=0;
     }
     if (e->kind==PG_KEY_DOWN && e->key==PG_KEY_TAB) return tab_focus(s,!!(e->modifiers&PG_MOD_SHIFT));
     pg_node *n=_pg_node(s,s->focus); if (!alive_visible(n)) return 0;
@@ -465,6 +497,8 @@ int pg_scene_update(pg_scene *s, double elapsed) {
         if(animated_value(n) && (fabs(n->display-target)>=PG_POSITION_EPS||fabs(n->display_velocity)>=PG_VELOCITY_EPS)) {
             if(s->reduced_motion){n->display=target;n->display_velocity=0;}
             else if(n->kind==PG_PROGRESS)active|=pg_progress_step(&n->display,&n->display_velocity,target,dt);
+            else if(n->kind==PG_SEGMENTED)active|=pg_spring_step(&n->display,&n->display_velocity,target,dt,
+                                                               n->segment_dragging?460:315,n->segment_dragging?26:18);
             else active|=pg_spring_step(&n->display,&n->display_velocity,target,dt,PG_SPRING_STIFFNESS,PG_SPRING_DAMPING);
             if(n->kind==PG_PROGRESS&&!(n->flags&PG_INDETERMINATE))n->continuous_phase=pg_wrap(n->continuous_phase+dt,1.1);
             changed=1;

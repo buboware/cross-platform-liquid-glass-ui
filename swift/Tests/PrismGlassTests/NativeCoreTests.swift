@@ -99,6 +99,38 @@ final class NativeAppKitTests:XCTestCase {
         let progress=PrismProgress();progress.setValue(73)
         XCTAssertEqual(progress.prismSupport.position.value,0.73,accuracy:0.000001)
     }
+
+    @MainActor func testProgressModeChangesThroughAppKitAndSwiftAPI() {
+        _ = NSApplication.shared
+        let progress = PrismProgress(value: 25)
+        let native: NSProgressIndicator = progress
+        XCTAssertFalse(native.isIndeterminate)
+        native.startAnimation(nil)
+        XCTAssertTrue(native.isIndeterminate)
+        XCTAssertTrue(progress.prismSupport.continuous)
+        native.isIndeterminate = false
+        XCTAssertFalse(progress.prismSupport.continuous)
+        progress.setIndeterminate(true)
+        progress.setValue(60, animated: false)
+        XCTAssertFalse(native.isIndeterminate)
+        XCTAssertEqual(progress.prismSupport.position.value, 0.6, accuracy: 1e-6)
+    }
+
+    @MainActor func testNativeSegmentPropertyUpdatesOpticalSelectionWithoutSendingAction() {
+        _ = NSApplication.shared
+        let control = PrismSegmentedControl(["Day", "Week", "Month"])
+        let native: NSSegmentedControl = control
+        var changes: [Int] = []
+        control.onChange = { changes.append($0) }
+        native.selectedSegment = 2
+        XCTAssertEqual(control.prismSupport.position.value, 2)
+        native.selectedSegment = -1
+        XCTAssertEqual(control.prismSupport.position.value, 0)
+        control.select(1)
+        XCTAssertEqual(native.selectedSegment, 1)
+        XCTAssertEqual(control.prismSupport.position.value, 1)
+        XCTAssertTrue(changes.isEmpty)
+    }
 }
 #endif
 

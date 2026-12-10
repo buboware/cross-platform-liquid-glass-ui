@@ -17,6 +17,8 @@ typedef struct {
     float value, minimum, maximum, step, radius, volume;
     pg_material material;
     unsigned segment_count;
+    int segment_dragging;
+    double segment_preview;
     size_t caret, anchor;
     float press, press_velocity, target, phase, touch_x, touch_y;
     double display, display_velocity, continuous_phase;

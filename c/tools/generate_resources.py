@@ -21,12 +21,18 @@ def floats(values):
 def main():
     uniforms = json.loads((SHARED / "uniform_layout.json").read_text())["uniforms"]
     profiles = json.loads((SHARED / "profiles.json").read_text())
+    materials = json.loads((SHARED / "materials.json").read_text())["defaults"]
+    defaults = ["/* Generated from shared/materials.json; do not hand-edit. */",
+                "#ifndef PG_MATERIAL_DEFAULTS_H", "#define PG_MATERIAL_DEFAULTS_H"]
+    for name in ("refraction", "dispersion", "roughness", "depth"):
+        defaults.append(f"#define PG_DEFAULT_{name.upper()} {floats([materials[name]])}")
+    (DESTINATION.parent / "prism_material_defaults.h").write_text("\n".join([*defaults, "#endif", ""]))
     fields = {"depth":1,"reflection":1,"scattering":.012,"edge":.24,"motion":1,
               "thin":0,"interior":0,"opacity":1,"identity":0,"tint":0,"crown":0,
               "rear":0,"heightRatio":.23,"shoulderRatio":.48,"crownStrength":.26,"rearRatio":.12}
     text = ["/* Generated from Shared; do not hand-edit. */", "#ifndef PG_RESOURCES_H", "#define PG_RESOURCES_H"]
     hashes = {}
-    for relative in ("profiles.json", "uniform_layout.json"):
+    for relative in ("materials.json", "profiles.json", "uniform_layout.json"):
         hashes[relative] = hashlib.sha256((SHARED/relative).read_bytes()).hexdigest()
     for variable, relative in (("pg_vertex_source","shaders/prism.vert"),("pg_fragment_source","shaders/prism.frag"),("pg_copy_vertex","shaders/copy.vert"),("pg_copy_fragment","shaders/copy.frag")):
         data=(SHARED/relative).read_text(); hashes[relative]=hashlib.sha256(data.encode()).hexdigest()

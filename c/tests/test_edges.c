@@ -37,6 +37,20 @@ int main(void){
  for(int i=0;i<120;i++)pg_scene_update(s,1./60);ev(s,PG_POINTER_DOWN,50,45,0);ev(s,PG_POINTER_CANCEL,0,0,0);CHECK(motion(s,button,1)==0);CHECK(!get(s,button).pressed);
  // Endpoint must be reachable even if step does not divide range.
  ev(s,PG_POINTER_DOWN,43,100,0);ev(s,PG_POINTER_UP,247,100,0);CHECK(get(s,slider).value==1.f);CHECK(motion(s,slider,0)==1.);
+ // The optical selector follows a drag while the committed model stays put.
+ pg_id segments=add(s,PG_SEGMENTED,panel,(pg_rect){100,230,240,40},0,2,1,0);assert(segments);
+ a=c.activate;ev(s,PG_POINTER_DOWN,160,260,0);ev(s,PG_POINTER_MOVE,240,260,0);pg_scene_update(s,.04);
+ CHECK(get(s,segments).value==0);CHECK(motion(s,segments,0)>0);CHECK(c.activate==a);
+ ev(s,PG_POINTER_CANCEL,0,0,0);CHECK(get(s,segments).value==0);CHECK(motion(s,segments,0)==0);
+ ev(s,PG_POINTER_DOWN,160,260,0);ev(s,PG_POINTER_MOVE,163,273,0);ev(s,PG_POINTER_UP,240,273,0);
+ CHECK(get(s,segments).value==0);CHECK(c.activate==a);
+ ev(s,PG_POINTER_DOWN,160,260,0);ev(s,PG_POINTER_MOVE,320,260,0);ev(s,PG_POINTER_UP,410,260,0);
+ CHECK(get(s,segments).value==2);CHECK(c.activate==a+1);
+ pg_scene_set_reduced_motion(s,1);
+ ev(s,PG_POINTER_DOWN,320,260,0);ev(s,PG_POINTER_MOVE,240,260,0);
+ CHECK(get(s,segments).value==2);CHECK(motion(s,segments,0)==1);
+ ev(s,PG_FOCUS_LOST,0,0,0);CHECK(motion(s,segments,0)==2);
+ pg_scene_set_reduced_motion(s,0);
  pg_id tiny=add(s,PG_SLIDER,panel,(pg_rect){250,65,130,40},0,1e-8f,1e-9f,0);assert(tiny);pg_control_set_value(s,tiny,1e-8f);CHECK(motion(s,tiny,0)==1.);
  // Extreme finite inputs may not create infinite range or normalized NaN.
  pg_id huge=add(s,PG_SLIDER,panel,(pg_rect){250,120,130,40},-FLT_MAX,FLT_MAX,1,0);assert(huge);pg_control_set_value(s,huge,FLT_MAX);CHECK(motion(s,huge,0)==1.);

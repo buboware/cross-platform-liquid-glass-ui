@@ -2,8 +2,8 @@
   "schema_version": 2,
   "defaults": {
     "refraction": 1.2,
-    "dispersion": 0.58,
-    "roughness": 0.23,
+    "dispersion": 0.82,
+    "roughness": 0.09,
     "depth": 1.1
   },
   "profiles": {

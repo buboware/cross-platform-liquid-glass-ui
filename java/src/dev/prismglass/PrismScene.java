@@ -52,6 +52,12 @@ public final class PrismScene implements AutoCloseable {
         } catch (Throwable t) { throw new RuntimeException(t); }
     }
 
+    public void setReducedMotion(boolean enabled) {
+        try {
+            PrismNative.pg_scene_set_reduced_motion.invokeExact(scene, enabled ? 1 : 0);
+        } catch (Throwable t) { throw new RuntimeException(t); }
+    }
+
     public boolean update(double elapsedSeconds) {
         try {
             return ((int) PrismNative.pg_scene_update.invokeExact(scene, elapsedSeconds)) != 0;
@@ -105,6 +111,12 @@ public final class PrismScene implements AutoCloseable {
 
     public long createSlider(long parent, float x, float y, float w, float h, String label, float value, float min, float max) {
         return createControl(PrismNative.KIND_SLIDER, parent, x, y, w, h, label, null, 0, value, min, max, PrismNative.MATERIAL_CLEAR);
+    }
+
+    /** Creates a segmented selector. Separate labels with a vertical bar. */
+    public long createSegmented(long parent, float x, float y, float w, float h, String labels, int selected) {
+        return createControl(PrismNative.KIND_SEGMENTED, parent, x, y, w, h, labels, null, 0,
+                             selected, 0f, 0f, PrismNative.MATERIAL_CLEAR);
     }
 
     public long createField(long parent, float x, float y, float w, float h, String placeholder, String text) {

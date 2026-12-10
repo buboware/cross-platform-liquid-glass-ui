@@ -1,5 +1,7 @@
 """Native, renderer-independent surface descriptions. Coordinates are Qt logical pixels."""
 from dataclasses import dataclass, field
+from importlib.resources import files
+import json
 from PyQt6.QtCore import QRectF
 
 @dataclass
@@ -36,4 +38,5 @@ class DrawSurface:
     key: tuple[int, int]
     parent_key: tuple[int, int] | None = None
 
-MATERIAL_DEFAULTS = {"refraction":1.2,"dispersion":.58,"roughness":.23,"depth":1.1,"quality":"auto"}
+_material_spec = files(__package__).joinpath("resources").joinpath("materials.json")
+MATERIAL_DEFAULTS = {**json.loads(_material_spec.read_text(encoding="utf-8"))["defaults"], "quality": "auto"}

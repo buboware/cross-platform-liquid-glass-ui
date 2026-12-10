@@ -16,8 +16,8 @@
   "shaders/prism_reference.vert": "8379f3d833d75a4bf1a680cc6546790e37584da3aec172e7f92b31d3289d5248",
   "assets/garden.png": "56329d1b3953635c759a77c8a584b4fb1d94ea80fccf2281137e9b6e7dbff3db",
   "assets/garden.webp": "9a81cb5e1fc413cee13f95ef856babacbccf0f0f8a053d02723cf4eac108f632",
-  "uniform_layout.json": "91fa368f663744204afaf382e8620878c528233b9f20daaeacb9df8311b563f0",
-  "materials.json": "32dfca254d18f818521afd564a967d338f20aa309a4293f24f2426c541e73587",
+  "uniform_layout.json": "f8e7f92d9670f9efb1531fb57c66d5b4bba01db62810cf2b3cad422698c45e01",
+  "materials.json": "73e7be53499a250385ef5f88955cfb02dc8b55c82551238db5e3f455d165dd6d",
   "profiles.json": "47bd4b1afbce4036ba2ccbfa9d913a0e3e8d0f2eb73993006cd313ab4140191a",
   "contract.json": "0108cb20c5cbddf6cdda1847a02b9c3b05a502a35303eafea5663a93b157a25b"
 }

@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import {
   DEFAULT_MATERIAL,
   progressState,
@@ -36,8 +38,22 @@ test("spinner and indeterminate progress stay bounded", () => {
 });
 
 test("default material constants match shared spec", () => {
-  assert.equal(DEFAULT_MATERIAL.refraction, 1.2);
-  assert.equal(DEFAULT_MATERIAL.dispersion, 0.82);
-  assert.equal(DEFAULT_MATERIAL.roughness, 0.09);
-  assert.equal(DEFAULT_MATERIAL.depth, 1.1);
+  const spec = JSON.parse(readFileSync(new URL("../../shared/materials.json", import.meta.url), "utf8"));
+  assert.deepEqual(DEFAULT_MATERIAL, { ...spec.defaults, quality: "auto" });
+});
+
+test("motion helpers match the Web runtime", () => {
+  const web = runInNewContext(
+    readFileSync(new URL("../../web/motion.js", import.meta.url), "utf8") + "\nPrismMotion"
+  );
+  for (const dt of [1 / 120, 1 / 60, 1 / 15]) {
+    const spring = stepSpring(0.16, 2, 0.9, dt);
+    const progress = stepProgress(0.85, 5, 0.3, dt);
+    assert.deepEqual(Object.values(spring), Array.from(web.spring(0.16, 2, 0.9, dt)));
+    assert.deepEqual(Object.values(progress), Array.from(web.progressStep(0.85, 5, 0.3, dt)));
+  }
+  for (const reduced of [false, true]) {
+    assert.deepEqual(Object.values(spinnerState(17.2, reduced)), Array.from(web.spinner(17.2, reduced)));
+    assert.deepEqual(Object.values(progressState(-1, 17.2, 0, reduced)), Array.from(web.progress(-1, 17.2, 0, reduced)));
+  }
 });

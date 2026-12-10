@@ -258,8 +258,13 @@ static int build_commands(pg_gl *r,pg_scene *s) {
             }
             case PG_CHECKBOX:case PG_RADIO:{pg_rect box={n->absolute.x+4,mid-10.5f,21,21};command(r,s,i,box,"interior-choice",n->kind==PG_RADIO?10.5f:6,0);break;}
             case PG_SEGMENTED:{
-                command(r,s,i,b,"selector",radius,1);float sw=b.w/fmaxf(1,n->segment_count);
-                pg_rect selected={b.x+sw*(float)pg_clamp(n->display,0,n->maximum)+2,b.y+2,fmaxf(1,sw-4),fmaxf(1,b.h-4)};
+                command(r,s,i,b,"selector",radius,1);
+                float slot=b.w/fmaxf(1,n->segment_count);
+                float stretch=s->reduced_motion?0:(float)pg_clamp(fabs(n->display_velocity)*slot*.00048,0,.22);
+                float w=fminf(b.w,fmaxf(1,slot-4)*(1+stretch));
+                float h=fmaxf(1,b.h-4)/sqrtf(1+stretch);
+                float center=b.x+slot*((float)pg_clamp(n->display,0,n->maximum)+.5f);
+                pg_rect selected={(float)pg_clamp(center-w/2,b.x,b.x+b.w-w),mid-h/2,w,h};
                 command(r,s,i,selected,nested?"button-text-light":"button-text",fmaxf(2,radius-2),0);break;
             }
             case PG_PANEL:command(r,s,i,b,"panel",radius,0);break;

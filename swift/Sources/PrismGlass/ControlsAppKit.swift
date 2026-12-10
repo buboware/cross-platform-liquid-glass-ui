@@ -191,6 +191,13 @@ public final class PrismSlider:NSSlider,PrismOpticalView {
 @MainActor
 public final class PrismSegmentedControl:NSSegmentedControl,PrismOpticalView {
     public override var isEnabled:Bool {didSet{if !isEnabled { prismSupport.cancelMotion() };prismSupport.invalidate()}}
+    public override var selectedSegment: Int {
+        didSet {
+            if selectedSegment != oldValue {
+                prismSupport.setPosition(Double(max(0, selectedSegment)), animated: oldValue >= 0)
+            }
+        }
+    }
     lazy var prismSupport=PrismControlSupport(self,profile:"action",radius:17,kind:.selection)
     public var onChange:((Int)->Void)?
     public init(_ labels:[String],selected:Int=0) {
@@ -209,13 +216,16 @@ public final class PrismSegmentedControl:NSSegmentedControl,PrismOpticalView {
     }
     public override func mouseDown(with event:NSEvent){guard isEnabled else{return};prismSupport.begin(convert(event.locationInWindow,from:nil));super.mouseDown(with:event);prismSupport.end()}
     @objc private func changed(){prismSupport.setPosition(Double(selectedSegment));prismSupport.end();onChange?(selectedSegment)}
-    public func select(_ index:Int){guard (0..<segmentCount).contains(index) else{return};selectedSegment=index;prismSupport.setPosition(Double(index))}
+    public func select(_ index:Int){guard (0..<segmentCount).contains(index) else{return};selectedSegment=index}
     public override func viewDidMoveToWindow(){super.viewDidMoveToWindow();prismSupport.invalidate()}
     func prismSurfaces()->[PrismSurface] {
         guard segmentCount>0,var track=prismSupport.surface(animated:false) else{return[]}
         track.press=0;track.impulse=0;track.phase=0;track.track=1;track.substrateRect=track.rect;track.substrateShape=SIMD2(Float(prismSupport.radius),0)
+        guard (0..<segmentCount).contains(selectedSegment) else { return [track] }
         let width=bounds.width/CGFloat(segmentCount)
-        guard var lens=prismSupport.surface(CGRect(x:CGFloat(prismSupport.position.value)*width+3,y:3,width:width-6,height:bounds.height-6),radius:15) else{return[track]}
+        let position = max(0, min(Double(segmentCount - 1), prismSupport.position.value))
+        guard width > 6, bounds.height > 6,
+              var lens=prismSupport.surface(CGRect(x:CGFloat(position)*width+3,y:3,width:width-6,height:bounds.height-6),radius:15) else{return[track]}
         lens.id=prismSupport.secondaryID;lens.cornerIntegration=0.28;return[track,lens]
     }
 }
@@ -332,6 +342,22 @@ public final class PrismStepper:PrismPanel {
 @MainActor
 public final class PrismProgress:NSProgressIndicator,PrismOpticalView {
     lazy var prismSupport=PrismControlSupport(self,profile:"progress",radius:7)
+    private var changingIndeterminateMode = false
+
+    public override var isIndeterminate: Bool {
+        get { super.isIndeterminate }
+        set {
+            guard super.isIndeterminate != newValue else { return }
+            // AppKit calls startAnimation/stopAnimation from its property setter.
+            changingIndeterminateMode = true
+            super.isIndeterminate = newValue
+            changingIndeterminateMode = false
+            prismSupport.continuousPhase = 0
+            prismSupport.continuous = newValue
+            if newValue { prismSupport.scene?.wake(prismSupport) }
+            prismSupport.invalidate()
+        }
+    }
     public init(value:Double=0) {
         super.init(frame:.zero);style = .bar;isIndeterminate=false;minValue=0;maxValue=100;doubleValue=value
         prismSupport.position.snap(to:value/100)
@@ -339,14 +365,18 @@ public final class PrismProgress:NSProgressIndicator,PrismOpticalView {
     public required init?(coder:NSCoder){return nil}
     public override var intrinsicContentSize:NSSize{NSSize(width:260,height:14)}
     public override func draw(_ dirtyRect:NSRect){}
-    public func setValue(_ value:Double,animated:Bool=true){if isIndeterminate{prismSupport.continuousPhase=0};isIndeterminate=false;doubleValue=min(100,max(0,value));prismSupport.continuous=false;prismSupport.setPosition(doubleValue/100,animated:animated)}
-    public func setIndeterminate(_ value:Bool){if isIndeterminate != value{prismSupport.continuousPhase=0};isIndeterminate=value;prismSupport.continuous=value;if value{prismSupport.scene?.wake(prismSupport)};prismSupport.invalidate()}
-    public override func startAnimation(_ sender:Any?){setIndeterminate(true)}
-    public override func stopAnimation(_ sender:Any?){setIndeterminate(false)}
+    public func setValue(_ value:Double,animated:Bool=true){isIndeterminate=false;doubleValue=min(100,max(0,value));prismSupport.setPosition(doubleValue/100,animated:animated)}
+    @nonobjc public func setIndeterminate(_ value: Bool) { isIndeterminate = value }
+    public override func startAnimation(_ sender: Any?) {
+        if !changingIndeterminateMode { isIndeterminate = true }
+    }
+    public override func stopAnimation(_ sender: Any?) {
+        if !changingIndeterminateMode { isIndeterminate = false }
+    }
     public override func layout(){super.layout();prismSupport.invalidate()}
     public override func viewDidMoveToWindow(){super.viewDidMoveToWindow();prismSupport.invalidate()}
     func prismSurfaces()->[PrismSurface] {
-guard var fill=prismSupport.surface(radius:bounds.height/2) else{return[]}
+        guard var fill=prismSupport.surface(radius:bounds.height/2) else{return[]}
         let reduced=prismSupport.scene?.reducedMotion ?? false
         let state=PrismMotion.progress(isIndeterminate ? -1 : max(0,min(1,prismSupport.position.value)),seconds:prismSupport.continuousPhase,velocity:prismSupport.position.velocity,reduced:reduced)
         fill.progress=SIMD4(1,Float(state.0),Float(state.1),fill.carrier == nil ? 0 : 1)

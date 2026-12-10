@@ -19,7 +19,7 @@ endif
 all: $(BUILD)/libprismglass.a $(BUILD)/$(SHARED_NAME) $(BUILD)/test_core $(BUILD)/test_edges $(BUILD)/libsg_glass_adapter.a
 $(BUILD):
 	mkdir -p $(BUILD)
-$(BUILD)/%.o: src/%.c src/pg_internal.h include/prismglass.h include/pg_dynamics.h generated/prism_resources.h | $(BUILD)
+$(BUILD)/%.o: src/%.c src/pg_internal.h include/prismglass.h include/pg_dynamics.h generated/prism_resources.h generated/prism_material_defaults.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARN) -std=c11 -fPIC -c $< -o $@
 $(BUILD)/libprismglass.a: $(OBJECTS)
 	$(AR) rcs $@ $^

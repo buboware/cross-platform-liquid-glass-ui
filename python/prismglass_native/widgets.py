@@ -150,12 +150,15 @@ class _GlassMixin:
             if reduced:
                 value, velocity = target, 0.0
             else:
-                value, velocity, active = (progress_step if name == "amount" else spring_step)(value, velocity, target, dt)
+                value, velocity, active = self._glass_step(name, value, velocity, target, dt)
                 moving |= active
             self._glass_values[name], self._glass_velocities[name] = value, velocity
         continuous = self._continuous_glass(dt) if not reduced else False
         self._update_glass()
         return moving or continuous
+
+    def _glass_step(self, name, value, velocity, target, dt):
+        return (progress_step if name == "amount" else spring_step)(value, velocity, target, dt)
 
     def _glass_has_continuous(self):
         return False
@@ -556,6 +559,8 @@ class GlassStepper(_GlassMixin, QSpinBox):
 class GlassTabs(_GlassMixin, QTabBar):
     def __init__(self, labels: Iterable[str] = (), parent=None):
         super().__init__(parent)
+        self._pressed_tab = None
+        self._dragging_lens = False
         self.setDrawBase(False)
         self.setExpanding(True)
         self.setUsesScrollButtons(False)
@@ -578,6 +583,89 @@ class GlassTabs(_GlassMixin, QTabBar):
         self._spring("lens_x", rect.x()+4, immediate)
         self._spring("lens_w", max(0, rect.width()-8), immediate)
 
+    def _glass_step(self, name, value, velocity, target, dt):
+        if name in ("lens_x", "lens_w"):
+            stiffness, damping = (460, 26) if self._dragging_lens else (315, 18)
+            return spring_step(value, velocity, target, dt, stiffness, damping)
+        return super()._glass_step(name, value, velocity, target, dt)
+
+    def _available_tabs(self):
+        return [(i, self.tabRect(i)) for i in range(self.count())
+                if self.isTabEnabled(i) and self.isTabVisible(i)
+                and self.rect().intersects(self.tabRect(i))]
+
+    def mousePressEvent(self, event):
+        # Applications that opt into Qt's tab rearranging/closing keep its
+        # pointer behavior. The default segmented selector previews on drag.
+        if (event.button() != Qt.MouseButton.LeftButton or self.isMovable() or self.tabsClosable()
+                or self.shape() not in (QTabBar.Shape.RoundedNorth, QTabBar.Shape.RoundedSouth,
+                                       QTabBar.Shape.TriangularNorth, QTabBar.Shape.TriangularSouth)):
+            super().mousePressEvent(event)
+            return
+        index = self.tabAt(event.position().toPoint())
+        if index >= 0 and self.isTabEnabled(index):
+            self.setFocus(Qt.FocusReason.MouseFocusReason)
+            self._pressed_tab = (index, event.position())
+            self.tabBarClicked.emit(index)
+        event.accept()
+
+    def mouseMoveEvent(self, event):
+        if self._pressed_tab is None:
+            super().mouseMoveEvent(event)
+            return
+        _, start = self._pressed_tab
+        shift = event.position() - start
+        if not self._dragging_lens and abs(shift.y()) > max(8, abs(shift.x())):
+            self._cancel_lens_drag()
+            return
+        if self._dragging_lens or abs(shift.x()) > 6:
+            tabs = self._available_tabs()
+            if not tabs:
+                self._cancel_lens_drag()
+                return
+            self._dragging_lens = True
+            centers = [rect.center().x() for _, rect in tabs]
+            center = min(max(event.position().x(), min(centers)), max(centers))
+            _, nearest = min(tabs, key=lambda tab: abs(tab[1].center().x() - center))
+            width = max(1, nearest.width()-8)
+            if not (self._glass_scene and self._glass_scene.reduced_motion):
+                width *= 1.045
+            self._spring("lens_x", center-width/2)
+            self._spring("lens_w", width)
+        event.accept()
+
+    def mouseReleaseEvent(self, event):
+        if self._pressed_tab is None or event.button() != Qt.MouseButton.LeftButton:
+            super().mouseReleaseEvent(event)
+            return
+        pressed, _ = self._pressed_tab
+        dragging = self._dragging_lens
+        self._pressed_tab = None
+        self._dragging_lens = False
+        tabs = self._available_tabs()
+        if dragging and tabs:
+            index, _ = min(tabs, key=lambda tab: abs(tab[1].center().x() - event.position().x()))
+            self.setCurrentIndex(index)
+        elif self.tabAt(event.position().toPoint()) == pressed and self.isTabEnabled(pressed):
+            self.setCurrentIndex(pressed)
+        self._selected(self.currentIndex())
+        event.accept()
+
+    def _cancel_lens_drag(self):
+        self._pressed_tab = None
+        self._dragging_lens = False
+        self._selected(self.currentIndex())
+
+    def eventFilter(self, watched, event):
+        if watched is self and self._pressed_tab is not None:
+            kind = event.type()
+            if (kind in (QEvent.Type.UngrabMouse, QEvent.Type.Hide, QEvent.Type.WindowDeactivate,
+                         QEvent.Type.FocusOut)
+                    or (kind == QEvent.Type.EnabledChange and not self.isEnabled())
+                    or (kind == QEvent.Type.KeyPress and event.key() == Qt.Key.Key_Escape)):
+                self._cancel_lens_drag()
+        return super().eventFilter(watched, event)
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
         if hasattr(self, "_glass_values"):
@@ -587,7 +675,14 @@ class GlassTabs(_GlassMixin, QTabBar):
         if self.count() == 0:
             return []
         base = Surface(rect=QRectF(self.rect()).adjusted(3, 3, -3, -3), radius=19, shape="track", fill=0)
-        rect = QRectF(max(3.,min(self.width()-5.,self._glass_values.get("lens_x",4))), 5, max(0.,self._glass_values.get("lens_w",60)), self.height()-10)
+        width = self._glass_values.get("lens_w", 60)
+        speed = abs(self._glass_velocities.get("lens_x", 0.0))
+        stretch = min(.22, speed*.00048)
+        width = max(0.0, min(self.width()-6, width*(1+stretch)))
+        center = self._glass_values.get("lens_x", 4) + self._glass_values.get("lens_w", 60)/2
+        x = max(3.0, min(self.width()-3-width, center-width/2))
+        height = max(0.0, self.height()-10)/math.sqrt(1+stretch)
+        rect = QRectF(x, (self.height()-height)/2, width, height)
         return [base, Surface(rect=rect, radius=16, profile="control", **self._optical_motion())]
 
     def paintEvent(self, event):

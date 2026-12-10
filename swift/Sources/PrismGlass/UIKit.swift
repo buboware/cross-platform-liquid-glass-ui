@@ -423,6 +423,13 @@ public final class PrismSlider:UISlider,PrismOpticalView {
 @MainActor
 public final class PrismSegmentedControl:UISegmentedControl,PrismOpticalView {
     public override var isEnabled:Bool{didSet{if !isEnabled { prismSupport.cancelMotion() };prismSupport.invalidate()}}
+    public override var selectedSegmentIndex: Int {
+        didSet {
+            if selectedSegmentIndex != oldValue {
+                prismSupport.setPosition(Double(max(0, selectedSegmentIndex)), animated: oldValue >= 0)
+            }
+        }
+    }
     lazy var prismSupport=PrismControlSupport(self,profile:"action",radius:17,kind:.selection)
     public var onChange:((Int)->Void)?
     public init(_ labels:[String],selected:Int=0){super.init(items:labels);selectedSegmentIndex=labels.isEmpty ? UISegmentedControl.noSegment : min(labels.count-1,max(0,selected))
@@ -445,11 +452,18 @@ public final class PrismSegmentedControl:UISegmentedControl,PrismOpticalView {
     }
     public override func cancelTracking(with event:UIEvent?) {super.cancelTracking(with:event);prismSupport.cancelMotion()}
     @objc private func changed(){prismSupport.setPosition(Double(selectedSegmentIndex));prismSupport.end();onChange?(selectedSegmentIndex)}
-    public func select(_ index:Int){guard (0..<numberOfSegments).contains(index)else{return};selectedSegmentIndex=index;prismSupport.setPosition(Double(index))}
+    public func select(_ index:Int){guard (0..<numberOfSegments).contains(index)else{return};selectedSegmentIndex=index}
     public override func layoutSubviews(){super.layoutSubviews();prismSupport.invalidate()}
     public override func didMoveToWindow(){super.didMoveToWindow();prismSupport.invalidate()}
     func prismSurfaces()->[PrismSurface]{guard numberOfSegments>0,var track=prismSupport.surface(animated:false)else{return[]};track.press=0;track.impulse=0;track.phase=0;track.track=1;track.substrateRect=track.rect;track.substrateShape=SIMD2(17,0)
-        let w=bounds.width/CGFloat(numberOfSegments);guard var lens=prismSupport.surface(CGRect(x:CGFloat(prismSupport.position.value)*w+3,y:3,width:w-6,height:bounds.height-6),radius:15)else{return[track]};lens.id=prismSupport.secondaryID;lens.cornerIntegration=0.28;return[track,lens]
+        guard (0..<numberOfSegments).contains(selectedSegmentIndex) else { return [track] }
+        let width = bounds.width / CGFloat(numberOfSegments)
+        let position = max(0, min(Double(numberOfSegments - 1), prismSupport.position.value))
+        guard width > 6, bounds.height > 6,
+              var lens = prismSupport.surface(CGRect(x: CGFloat(position) * width + 3, y: 3, width: width - 6, height: bounds.height - 6), radius: 15) else { return [track] }
+        lens.id = prismSupport.secondaryID
+        lens.cornerIntegration = 0.28
+        return [track, lens]
     }
 }
 

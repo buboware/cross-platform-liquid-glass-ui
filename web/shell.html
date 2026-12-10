@@ -1834,8 +1834,8 @@
 <template id="tpl-inspector"><section class="overlay-pane lg-surface" data-material="soft" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><header class="overlay-sticky-heading"><button class="close-button lg-button lg-surface icon-only small" data-glass="light" data-action="close" aria-label="关闭材质检查器"><svg><use href="#i-close"/></svg></button><div class="eyebrow" style="justify-content:flex-start">MATERIAL INSPECTOR</div><h2 id="dialog-title" style="font-size:25px;margin-top:10px">光，有自己的形状。</h2><p class="modal-description" style="font-size:11px">参数实时作用于页面控件。关闭后继续体验。</p></header><div class="inspector-form">
 <div><div class="range-label"><span>厚度 · Depth</span><output>100%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="20" max="200" value="110" data-optic="depth" data-suffix="%" aria-label="玻璃厚度"></div></div>
 <div><div class="range-label"><span>折射强度 · Refraction</span><output>100%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="0" max="200" value="120" data-optic="refraction" data-suffix="%" aria-label="背景折射强度"></div></div>
-<div><div class="range-label"><span>色散 · Dispersion</span><output>58%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="0" max="200" value="58" data-optic="dispersion" data-suffix="%" aria-label="边缘色散"></div></div>
-<div><div class="range-label"><span>散射 · Scattering</span><output>23%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="0" max="100" value="23" data-optic="roughness" data-suffix="%" aria-label="表面散射"></div></div>
+<div><div class="range-label"><span>色散 · Dispersion</span><output>82%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="0" max="200" value="82" data-optic="dispersion" data-suffix="%" aria-label="边缘色散"></div></div>
+<div><div class="range-label"><span>散射 · Scattering</span><output>9%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="0" max="100" value="9" data-optic="roughness" data-suffix="%" aria-label="表面散射"></div></div>
 <div><div class="range-label"><span>弹性 · Elasticity</span><output>80%</output></div><div class="lg-range-wrap"><div class="range-rail"><div class="range-fill"></div></div><span class="range-thumb lg-surface"></span><input type="range" min="0" max="150" value="105" data-elasticity data-suffix="%" aria-label="回弹弹性"></div></div>
 <div class="row spread"><span class="small-text muted">渲染质量</span><label class="select-wrap" style="width:148px"><select class="lg-select lg-surface" data-quality aria-label="渲染质量" style="font-size:11px;min-height:36px;padding-top:8px;padding-bottom:8px"><option value="auto">自动 / Auto</option><option value="high">高质量 / High</option><option value="eco">节能 / Eco</option></select><svg style="top:10px;width:14px"><use href="#i-down"/></svg></label></div>
 <div class="setting-row"><span class="setting-title">减少动态</span><button class="lg-switch lg-surface" role="switch" aria-label="减少动态" aria-checked="false" data-motion-switch><span class="switch-knob lg-surface"></span></button></div></div><div class="inspector-stats" id="inspector-stats" aria-live="off">正在读取渲染状态…</div><div class="row" style="margin-top:15px"><button class="lg-surface lg-button small" data-action="reset-material"><svg style="width:13px"><use href="#i-reset"/></svg>恢复默认</button><button class="lg-surface lg-button small" data-action="copy-settings"><svg style="width:13px"><use href="#i-copy"/></svg>复制参数</button></div><p class="inspector-footnote">静止时停止光学重绘。帧率仅表示动画期间的刷新间隔；设备性能以实际体验为准。</p></section></template>
@@ -3198,7 +3198,7 @@ void main(){
       this.root = root;
       this.sourceImage = sourceImage;
       this.scene = 'paper';
-      this.options = { refraction: 1, dispersion: .58, roughness: .23, depth: 1,
+      this.options = { refraction: 1, dispersion: .7, roughness: .09, depth: 1,
                        quality: 'auto', motion: !window.matchMedia('(prefers-reduced-motion: reduce)').matches };
       this._items = [];
       this._visible = [];
@@ -5429,7 +5429,7 @@ void main(){
   const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
   const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-  const state = { scene:'paper', options:{refraction:1.2,dispersion:.58,roughness:.23,depth:1.1,quality:'auto',motion:!motionQuery.matches},elasticity:1.05,motionScale:1,reduced:motionQuery.matches,overlay:null,previousFocus:null,note:'',projects:3,preferences:{name:'Personal',notifications:true,volume:42},customData:null,calendar:new WeakMap(),initialized:new WeakSet() };
+  const state = { scene:'paper', options:{refraction:1.2,dispersion:.82,roughness:.09,depth:1.1,quality:'auto',motion:!motionQuery.matches},elasticity:1.05,motionScale:1,reduced:motionQuery.matches,overlay:null,previousFocus:null,note:'',projects:3,preferences:{name:'Personal',notifications:true,volume:42},customData:null,calendar:new WeakMap(),initialized:new WeakSet() };
   let engine=null, toastTimer=0, statsTimer=0, springFrame=0, lastSpringTime=0, isReady=false;
   let dialogSession=null,dialogSequence=0;
   let tooltipElement=null,tooltipAnchor=null,tooltipTimer=0,tooltipSequence=0;
@@ -6357,7 +6357,7 @@ void main(){
     if(error){setProjectError(input,error);input.focus({preventScroll:true});return false;}
     state.projects++;close();toast(`已创建「${name}」演示空间`);return true;
   }
-  function resetMaterial(){state.options={refraction:1.2,dispersion:.58,roughness:.23,depth:1.1,quality:'auto',motion:!motionQuery.matches};state.elasticity=1.05;setReduced(motionQuery.matches);engine?.setOptions(state.options);syncInspector();toast('已恢复默认玻璃材质');}
+  function resetMaterial(){state.options={refraction:1.2,dispersion:.82,roughness:.09,depth:1.1,quality:'auto',motion:!motionQuery.matches};state.elasticity=1.05;setReduced(motionQuery.matches);engine?.setOptions(state.options);syncInspector();toast('已恢复默认玻璃材质');}
   function updateStats(){
     if (!document.getElementById('engine-status') && !document.getElementById('inspector-stats')) return;
     const s=engine?.getStats();if(!s)return;
