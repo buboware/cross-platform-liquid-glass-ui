@@ -1,114 +1,114 @@
-<div aria-label="账户与登录场景演示" class="prism-account lg-veil" data-component="account" data-prism-account="">
+<div aria-label="Account and login scenario demonstration" class="prism-account lg-veil" data-component="account" data-prism-account="">
 <div class="account-topbar">
 <span class="account-brand"><span aria-hidden="true" class="brand-symbol"></span>PRISM <span>ID</span></span>
 <div class="account-top-actions">
-<button aria-label="打开全屏账户窗口" class="lg-button lg-surface icon-only small" data-account-action="open" data-tooltip="全屏体验" type="button"><svg aria-hidden="true"><use href="#i-expand"></use></svg></button>
-<button aria-label="导出完整账户组件 HTML" class="lg-button lg-surface icon-only small" data-account-action="export" data-tooltip="导出账户组件" type="button"><svg aria-hidden="true"><use href="#i-code"></use></svg></button>
+<button aria-label="Open a full-screen account window" class="lg-button lg-surface icon-only small" data-account-action="open" data-tooltip="full screen experience" type="button"><svg aria-hidden="true"><use href="#i-expand"></use></svg></button>
+<button aria-label="Export complete account components HTML" class="lg-button lg-surface icon-only small" data-account-action="export" data-tooltip="Export account components" type="button"><svg aria-hidden="true"><use href="#i-code"></use></svg></button>
 </div>
 </div>
-<div aria-label="预览账户场景" class="account-view-controls" role="group">
-<button aria-pressed="true" class="lg-button account-mode" data-account-view="login" data-glass="light" type="button">登录</button>
-<button aria-pressed="false" class="lg-button account-mode" data-account-view="register" data-glass="flat" type="button">注册</button>
-<button aria-pressed="false" class="lg-button account-mode" data-account-view="verify" data-glass="flat" type="button">验证码</button>
-<button aria-pressed="false" class="lg-button account-mode" data-account-view="recover" data-glass="flat" type="button">找回</button>
-<button aria-pressed="false" class="lg-button account-mode" data-account-view="reset" data-glass="flat" type="button">重置</button>
-<button aria-pressed="false" class="lg-button account-mode" data-account-view="profile" data-glass="flat" type="button">账户</button>
+<div aria-label="Preview account scenario" class="account-view-controls" role="group">
+<button aria-pressed="true" class="lg-button account-mode" data-account-view="login" data-glass="light" type="button">Login</button>
+<button aria-pressed="false" class="lg-button account-mode" data-account-view="register" data-glass="flat" type="button">Register</button>
+<button aria-pressed="false" class="lg-button account-mode" data-account-view="verify" data-glass="flat" type="button">Verification code</button>
+<button aria-pressed="false" class="lg-button account-mode" data-account-view="recover" data-glass="flat" type="button">retrieve</button>
+<button aria-pressed="false" class="lg-button account-mode" data-account-view="reset" data-glass="flat" type="button">reset</button>
+<button aria-pressed="false" class="lg-button account-mode" data-account-view="profile" data-glass="flat" type="button">Account</button>
 </div>
 <div class="account-composition">
-<aside aria-label="PRISM 个人空间" class="account-intro">
-<div class="account-intro-copy"><span class="account-kicker">A SPACE OF YOUR OWN</span><h3>你的空间，<br/>从这里开始。</h3><p>让灵感有处安放。<br/>也让每一次回来，都轻盈一点。</p></div>
+<aside aria-label="PRISM personal space" class="account-intro">
+<div class="account-intro-copy"><span class="account-kicker">A SPACE OF YOUR OWN</span><h3>Your space.<br/>Start here.</h3><p>Let your inspiration find its place.<br/>Let each time you come back feel lighter.</p></div>
 <div aria-hidden="true" class="account-object-scene">
 <div class="account-access-card lg-card lg-surface" data-glass-profile="card" data-material="clear">
 <div class="account-access-top"><span>PRISM</span><svg><use href="#i-shield"></use></svg></div>
 <svg class="account-access-mark" viewbox="0 0 64 64"><path d="M21 31v-7a11 11 0 0 1 22 0v7M19 31h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5V36a5 5 0 0 1 5-5Z"></path><path d="M32 40v6"></path></svg>
 <div class="account-access-bottom"><span>PERSONAL ACCESS</span><span>01 / ID</span></div>
 </div>
-<div class="account-access-caption"><span class="account-caption-dot"></span>为一个人的好想法，留一扇门。</div>
+<div class="account-access-caption"><span class="account-caption-dot"></span>Leave a door open for one’s good ideas.</div>
 </div>
-<div class="account-intro-footer"><span>清晰的身份。连贯的体验。</span><span>PRISM / 27</span></div>
+<div class="account-intro-footer"><span>Clear identity. A coherent experience.</span><span>PRISM / 27</span></div>
 </aside>
 <div class="account-form-pane lg-surface" data-glass-profile="panel" data-material="clear">
-<section aria-label="登录" class="account-panel" data-account-panel="login">
-<header class="account-panel-heading"><span class="account-step-label">WELCOME BACK</span><h3>欢迎回来。</h3><p>登录，继续你的下一件作品。</p></header>
+<section aria-label="Login" class="account-panel" data-account-panel="login">
+<header class="account-panel-heading"><span class="account-step-label">WELCOME BACK</span><h3>Welcome back.</h3><p>Sign in to your workspace.</p></header>
 <form class="account-form" data-account-form="login" novalidate="">
-<label class="account-field" data-account-field-wrap=""><span class="account-label">邮箱</span><input autocapitalize="none" autocomplete="username" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="email" placeholder="name@example.com" required="" spellcheck="false" type="email"/></label>
-<div class="account-field" data-account-field-wrap=""><label><span class="account-label">密码</span><input autocomplete="current-password" class="lg-input lg-surface account-secret" data-account-field="password" maxlength="128" minlength="8" name="password" placeholder="输入你的密码" required="" type="password"/></label><button aria-label="显示密码" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
-<div class="account-form-options"><label class="lg-choice account-check"><input data-account-field="remember" name="remember" type="checkbox"/><span>保持登录</span></label><button class="account-text-button" data-account-view="recover" type="button">忘记密码？</button></div>
+<label class="account-field" data-account-field-wrap=""><span class="account-label">Email</span><input autocapitalize="none" autocomplete="username" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="email" placeholder="name@example.com" required="" spellcheck="false" type="email"/></label>
+<div class="account-field" data-account-field-wrap=""><label><span class="account-label">Password</span><input autocomplete="current-password" class="lg-input lg-surface account-secret" data-account-field="password" maxlength="128" minlength="8" name="password" placeholder="Enter your password" required="" type="password"/></label><button aria-label="show password" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+<div class="account-form-options"><label class="lg-choice account-check"><input data-account-field="remember" name="remember" type="checkbox"/><span>Stay signed in</span></label><button class="account-text-button" data-account-view="recover" type="button">Forgot your password?</button></div>
 <p class="account-form-error" data-account-error="" hidden="" role="alert"></p>
-<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>登录</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>Login</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
 </form>
-<div class="account-divider"><span>或</span></div>
-<button class="lg-button lg-surface account-passkey" data-account-action="passkey" data-glass="light" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 10V8a4 4 0 0 1 8 0v2M6 10h12v10H6zM12 14v2"></path></svg><span>使用通行密钥</span></button>
-<p class="account-panel-bottom">还没有账户？<button class="account-text-button" data-account-view="register" type="button">创建账户<svg aria-hidden="true"><use href="#i-chevron"></use></svg></button></p>
-<button class="account-demo-link" data-account-action="demo" type="button">快速体验演示空间</button>
+<div class="account-divider"><span>or</span></div>
+<button class="lg-button lg-surface account-passkey" data-account-action="passkey" data-glass="light" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 10V8a4 4 0 0 1 8 0v2M6 10h12v10H6zM12 14v2"></path></svg><span>Use passkey</span></button>
+<p class="account-panel-bottom">Don’t have an account yet?<button class="account-text-button" data-account-view="register" type="button">Create account<svg aria-hidden="true"><use href="#i-chevron"></use></svg></button></p>
+<button class="account-demo-link" data-account-action="demo" type="button">Quickly experience the demo space</button>
 </section>
-<section aria-label="创建账户" class="account-panel" data-account-panel="register" hidden="">
-<header class="account-panel-heading"><span class="account-step-label">MAKE IT YOURS</span><h3>从一个名字开始。</h3><p>为新的想法，创建一个空间。</p></header>
+<section aria-label="Create account" class="account-panel" data-account-panel="register" hidden="">
+<header class="account-panel-heading"><span class="account-step-label">MAKE IT YOURS</span><h3>Start with a name.</h3><p>Create a space for new ideas.</p></header>
 <form class="account-form" data-account-form="register" novalidate="">
-<label class="account-field" data-account-field-wrap=""><span class="account-label">显示名称</span><input autocomplete="nickname" class="lg-input lg-surface" data-account-field="name" maxlength="48" name="name" placeholder="你希望被如何称呼" required=""/></label>
-<label class="account-field" data-account-field-wrap=""><span class="account-label">邮箱</span><input autocapitalize="none" autocomplete="email" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="email" placeholder="name@example.com" required="" spellcheck="false" type="email"/></label>
-<div class="account-field" data-account-field-wrap=""><label><span class="account-label">设置密码</span><input autocomplete="new-password" class="lg-input lg-surface account-secret" data-account-field="password" maxlength="128" minlength="8" name="new-password" placeholder="至少 8 位字符" required="" type="password"/></label><button aria-label="显示密码" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
-<div class="account-strength-wrap"><div aria-label="密码强度" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="lg-progress lg-surface account-strength" data-account-strength="" data-glass="accent" data-glass-profile="progress" data-glass-shape="progress" role="progressbar"><span aria-hidden="true" style="width:0%"></span></div><output data-account-strength-label="">至少 8 位字符</output></div>
-<label class="lg-choice account-check account-consent"><input data-account-field="consent" name="consent" required="" type="checkbox"/><span>同意服务条款与隐私政策</span></label>
+<label class="account-field" data-account-field-wrap=""><span class="account-label">display name</span><input autocomplete="nickname" class="lg-input lg-surface" data-account-field="name" maxlength="48" name="name" placeholder="how do you want to be called" required=""/></label>
+<label class="account-field" data-account-field-wrap=""><span class="account-label">Email</span><input autocapitalize="none" autocomplete="email" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="email" placeholder="name@example.com" required="" spellcheck="false" type="email"/></label>
+<div class="account-field" data-account-field-wrap=""><label><span class="account-label">Set password</span><input autocomplete="new-password" class="lg-input lg-surface account-secret" data-account-field="password" maxlength="128" minlength="8" name="new-password" placeholder="at least 8 bit character" required="" type="password"/></label><button aria-label="show password" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+<div class="account-strength-wrap"><div aria-label="Password strength" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="lg-progress lg-surface account-strength" data-account-strength="" data-glass="accent" data-glass-profile="progress" data-glass-shape="progress" role="progressbar"><span aria-hidden="true" style="width:0%"></span></div><output data-account-strength-label="">at least 8 bit character</output></div>
+<label class="lg-choice account-check account-consent"><input data-account-field="consent" name="consent" required="" type="checkbox"/><span>Agree to the Terms of Service and Privacy Policy</span></label>
 <p class="account-form-error" data-account-error="" hidden="" role="alert"></p>
-<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>创建账户</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>Create account</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
 </form>
-<p class="account-panel-bottom">已有账户？<button class="account-text-button" data-account-view="login" type="button">前往登录<svg aria-hidden="true"><use href="#i-chevron"></use></svg></button></p>
+<p class="account-panel-bottom">Already have an account?<button class="account-text-button" data-account-view="login" type="button">Sign in<svg aria-hidden="true"><use href="#i-chevron"></use></svg></button></p>
 </section>
-<section aria-label="验证邮箱" class="account-panel" data-account-panel="verify" hidden="">
-<button class="account-back account-text-button" data-account-view="login" type="button"><svg aria-hidden="true"><use href="#i-back"></use></svg>返回登录</button>
+<section aria-label="Verify email" class="account-panel" data-account-panel="verify" hidden="">
+<button class="account-back account-text-button" data-account-view="login" type="button"><svg aria-hidden="true"><use href="#i-back"></use></svg>Back to sign in</button>
 <div aria-hidden="true" class="account-feature-icon lg-surface" data-glass="light"><svg viewbox="0 0 24 24"><path d="M4 6h16v12H4zM4 6l8 7 8-7"></path></svg></div>
-<header class="account-panel-heading"><span class="account-step-label">ONE SMALL STEP</span><h3>确认，是你。</h3><p>输入六位验证码，继续到你的空间。</p><span class="account-email-display" data-account-email-display="">hello@prism.studio</span></header>
+<header class="account-panel-heading"><span class="account-step-label">ONE SMALL STEP</span><h3>Confirm, it’s you.</h3><p>Enter the six-digit verification code to continue to your space.</p><span class="account-email-display" data-account-email-display="">hello@prism.studio</span></header>
 <form class="account-form" data-account-form="verify" novalidate="">
-<div aria-label="六位验证码" class="account-otp" role="group">
-<input aria-label="验证码第 1 位" autocomplete="one-time-code" class="lg-input lg-surface" data-account-digit="0" inputmode="numeric" maxlength="1" name="code-1" pattern="[0-9]*" required="" type="text"/>
-<input aria-label="验证码第 2 位" autocomplete="off" class="lg-input lg-surface" data-account-digit="1" inputmode="numeric" maxlength="1" name="code-2" pattern="[0-9]*" required="" type="text"/>
-<input aria-label="验证码第 3 位" autocomplete="off" class="lg-input lg-surface" data-account-digit="2" inputmode="numeric" maxlength="1" name="code-3" pattern="[0-9]*" required="" type="text"/>
-<input aria-label="验证码第 4 位" autocomplete="off" class="lg-input lg-surface" data-account-digit="3" inputmode="numeric" maxlength="1" name="code-4" pattern="[0-9]*" required="" type="text"/>
-<input aria-label="验证码第 5 位" autocomplete="off" class="lg-input lg-surface" data-account-digit="4" inputmode="numeric" maxlength="1" name="code-5" pattern="[0-9]*" required="" type="text"/>
-<input aria-label="验证码第 6 位" autocomplete="off" class="lg-input lg-surface" data-account-digit="5" inputmode="numeric" maxlength="1" name="code-6" pattern="[0-9]*" required="" type="text"/>
+<div aria-label="Six-digit verification code" class="account-otp" role="group">
+<input aria-label="Verification code digit 1" autocomplete="one-time-code" class="lg-input lg-surface" data-account-digit="0" inputmode="numeric" maxlength="1" name="code-1" pattern="[0-9]*" required="" type="text"/>
+<input aria-label="Verification code digit 2" autocomplete="off" class="lg-input lg-surface" data-account-digit="1" inputmode="numeric" maxlength="1" name="code-2" pattern="[0-9]*" required="" type="text"/>
+<input aria-label="Verification code digit 3" autocomplete="off" class="lg-input lg-surface" data-account-digit="2" inputmode="numeric" maxlength="1" name="code-3" pattern="[0-9]*" required="" type="text"/>
+<input aria-label="Verification code digit 4" autocomplete="off" class="lg-input lg-surface" data-account-digit="3" inputmode="numeric" maxlength="1" name="code-4" pattern="[0-9]*" required="" type="text"/>
+<input aria-label="Verification code digit 5" autocomplete="off" class="lg-input lg-surface" data-account-digit="4" inputmode="numeric" maxlength="1" name="code-5" pattern="[0-9]*" required="" type="text"/>
+<input aria-label="Verification code digit 6" autocomplete="off" class="lg-input lg-surface" data-account-digit="5" inputmode="numeric" maxlength="1" name="code-6" pattern="[0-9]*" required="" type="text"/>
 </div>
-<div class="account-code-hint"><span>演示验证码</span><code>246810</code></div>
+<div class="account-code-hint"><span>Demo verification code</span><code>246810</code></div>
 <p class="account-form-error" data-account-error="" hidden="" role="alert"></p>
-<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>验证并继续</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>Verify and continue</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
 </form>
-<p class="account-panel-bottom">需要另一个验证码？<button class="account-text-button" data-account-action="resend" type="button">重新获取</button></p>
+<p class="account-panel-bottom">Need another verification code?<button class="account-text-button" data-account-action="resend" type="button">reacquire</button></p>
 </section>
-<section aria-label="找回密码" class="account-panel" data-account-panel="recover" hidden="">
-<button class="account-back account-text-button" data-account-view="login" type="button"><svg aria-hidden="true"><use href="#i-back"></use></svg>返回登录</button>
+<section aria-label="Retrieve password" class="account-panel" data-account-panel="recover" hidden="">
+<button class="account-back account-text-button" data-account-view="login" type="button"><svg aria-hidden="true"><use href="#i-back"></use></svg>Back to sign in</button>
 <div aria-hidden="true" class="account-feature-icon lg-surface" data-glass="light"><svg><use href="#i-reset"></use></svg></div>
-<header class="account-panel-heading"><span class="account-step-label">A FRESH START</span><h3>找回你的空间。</h3><p>输入账户邮箱，开始重设密码。</p></header>
+<header class="account-panel-heading"><span class="account-step-label">A FRESH START</span><h3>Find your space.</h3><p>Enter your account email to start resetting your password.</p></header>
 <form class="account-form" data-account-form="recover" novalidate="">
-<label class="account-field" data-account-field-wrap=""><span class="account-label">账户邮箱</span><input autocapitalize="none" autocomplete="email" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="email" placeholder="name@example.com" required="" spellcheck="false" type="email"/></label>
+<label class="account-field" data-account-field-wrap=""><span class="account-label">Account email</span><input autocapitalize="none" autocomplete="email" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="email" placeholder="name@example.com" required="" spellcheck="false" type="email"/></label>
 <p class="account-form-error" data-account-error="" hidden="" role="alert"></p>
-<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>继续</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>Continue</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
 </form>
-<p class="account-support-note">演示中会直接进入重置界面，无需接收邮件。</p>
+<p class="account-support-note">During the demonstration, you will directly enter the reset interface without receiving emails.</p>
 </section>
-<section aria-label="重置密码" class="account-panel" data-account-panel="reset" hidden="">
-<button class="account-back account-text-button" data-account-view="recover" type="button"><svg aria-hidden="true"><use href="#i-back"></use></svg>上一步</button>
-<header class="account-panel-heading"><span class="account-step-label">READY FOR WHAT'S NEXT</span><h3>换一个新密码。</h3><p>为下一次回来，留好钥匙。</p></header>
+<section aria-label="reset password" class="account-panel" data-account-panel="reset" hidden="">
+<button class="account-back account-text-button" data-account-view="recover" type="button"><svg aria-hidden="true"><use href="#i-back"></use></svg>Previous step</button>
+<header class="account-panel-heading"><span class="account-step-label">READY FOR WHAT'S NEXT</span><h3>Get a new password.</h3><p>Save the key for the next time you come back.</p></header>
 <form class="account-form" data-account-form="reset" novalidate="">
-<div class="account-field" data-account-field-wrap=""><label><span class="account-label">新密码</span><input autocomplete="new-password" class="lg-input lg-surface account-secret" data-account-field="password" maxlength="128" minlength="8" name="new-password" placeholder="至少 8 位字符" required="" type="password"/></label><button aria-label="显示密码" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
-<div class="account-strength-wrap"><div aria-label="新密码强度" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="lg-progress lg-surface account-strength" data-account-strength="" data-glass="accent" data-glass-profile="progress" data-glass-shape="progress" role="progressbar"><span aria-hidden="true" style="width:0%"></span></div><output data-account-strength-label="">至少 8 位字符</output></div>
-<div class="account-field" data-account-field-wrap=""><label><span class="account-label">确认新密码</span><input autocomplete="new-password" class="lg-input lg-surface account-secret" data-account-field="confirm" maxlength="128" minlength="8" name="confirm-password" placeholder="再输入一次" required="" type="password"/></label><button aria-label="显示确认密码" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+<div class="account-field" data-account-field-wrap=""><label><span class="account-label">new password</span><input autocomplete="new-password" class="lg-input lg-surface account-secret" data-account-field="password" maxlength="128" minlength="8" name="new-password" placeholder="at least 8 bit character" required="" type="password"/></label><button aria-label="show password" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+<div class="account-strength-wrap"><div aria-label="New password strength" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="lg-progress lg-surface account-strength" data-account-strength="" data-glass="accent" data-glass-profile="progress" data-glass-shape="progress" role="progressbar"><span aria-hidden="true" style="width:0%"></span></div><output data-account-strength-label="">at least 8 bit character</output></div>
+<div class="account-field" data-account-field-wrap=""><label><span class="account-label">Confirm new password</span><input autocomplete="new-password" class="lg-input lg-surface account-secret" data-account-field="confirm" maxlength="128" minlength="8" name="confirm-password" placeholder="Enter again" required="" type="password"/></label><button aria-label="Show confirmation password" aria-pressed="false" class="account-reveal lg-button lg-surface icon-only" data-account-action="reveal" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
 <p class="account-form-error" data-account-error="" hidden="" role="alert"></p>
-<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>保存新密码</span><svg aria-hidden="true"><use href="#i-check"></use></svg></button>
+<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>Save new password</span><svg aria-hidden="true"><use href="#i-check"></use></svg></button>
 </form>
-<p class="account-panel-bottom"><button class="account-text-button" data-account-view="login" type="button">返回登录</button></p>
+<p class="account-panel-bottom"><button class="account-text-button" data-account-view="login" type="button">Back to sign in</button></p>
 </section>
-<section aria-label="账户资料与安全" class="account-panel account-profile-panel" data-account-panel="profile" hidden="">
-<div class="account-profile-header"><span aria-label="演示账户头像" class="lg-avatar account-profile-avatar" data-account-avatar="" role="img"><span data-account-initials="">AL</span></span><div><span class="account-step-label">YOUR PERSONAL SPACE</span><h3 data-account-name-display="">Alex</h3><span class="account-profile-status" data-account-profile-status="">演示账户</span></div><button aria-expanded="false" aria-haspopup="menu" aria-label="打开账户菜单" class="lg-button lg-surface icon-only small" data-account-action="menu" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-more"></use></svg></button></div>
+<section aria-label="Account information and security" class="account-panel account-profile-panel" data-account-panel="profile" hidden="">
+<div class="account-profile-header"><span aria-label="Demo account avatar" class="lg-avatar account-profile-avatar" data-account-avatar="" role="img"><span data-account-initials="">AL</span></span><div><span class="account-step-label">YOUR PERSONAL SPACE</span><h3 data-account-name-display="">Alex</h3><span class="account-profile-status" data-account-profile-status="">Demo account</span></div><button aria-expanded="false" aria-haspopup="menu" aria-label="Open account menu" class="lg-button lg-surface icon-only small" data-account-action="menu" data-glass="light" type="button"><svg aria-hidden="true"><use href="#i-more"></use></svg></button></div>
 <form class="account-form account-profile-form" data-account-form="profile" novalidate="">
-<div class="account-profile-fields"><label class="account-field" data-account-field-wrap=""><span class="account-label">显示名称</span><input autocomplete="nickname" class="lg-input lg-surface" data-account-field="name" maxlength="48" name="profile-name" required="" value="Alex"/></label><label class="account-field" data-account-field-wrap=""><span class="account-label">邮箱</span><input autocapitalize="none" autocomplete="email" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="profile-email" required="" spellcheck="false" type="email" value="hello@prism.studio"/></label></div>
-<div class="account-preferences"><div class="account-setting"><span><strong>通知</strong><small>关注重要更新</small></span><button aria-checked="true" aria-label="账户通知" class="lg-switch lg-surface" data-account-preference="notifications" role="switch" type="button"><span aria-hidden="true" class="switch-knob lg-surface"></span></button></div><div class="account-setting"><span><strong>自动锁定</strong><small>离开时的锁定偏好</small></span><button aria-checked="false" aria-label="自动锁定空间" class="lg-switch lg-surface" data-account-preference="session-lock" role="switch" type="button"><span aria-hidden="true" class="switch-knob lg-surface"></span></button></div></div>
+<div class="account-profile-fields"><label class="account-field" data-account-field-wrap=""><span class="account-label">display name</span><input autocomplete="nickname" class="lg-input lg-surface" data-account-field="name" maxlength="48" name="profile-name" required="" value="Alex"/></label><label class="account-field" data-account-field-wrap=""><span class="account-label">Email</span><input autocapitalize="none" autocomplete="email" class="lg-input lg-surface" data-account-field="email" inputmode="email" maxlength="254" name="profile-email" required="" spellcheck="false" type="email" value="hello@prism.studio"/></label></div>
+<div class="account-preferences"><div class="account-setting"><span><strong>Notification</strong><small>Follow important updates</small></span><button aria-checked="true" aria-label="Account Notification" class="lg-switch lg-surface" data-account-preference="notifications" role="switch" type="button"><span aria-hidden="true" class="switch-knob lg-surface"></span></button></div><div class="account-setting"><span><strong>Auto-lock</strong><small>Locking preferences while away</small></span><button aria-checked="false" aria-label="Automatically lock space" class="lg-switch lg-surface" data-account-preference="session-lock" role="switch" type="button"><span aria-hidden="true" class="switch-knob lg-surface"></span></button></div></div>
 <p class="account-form-error" data-account-error="" hidden="" role="alert"></p>
-<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>保存资料</span><svg aria-hidden="true"><use href="#i-check"></use></svg></button>
+<button class="lg-button lg-surface primary account-submit" data-glass="light" type="submit"><span>save data</span><svg aria-hidden="true"><use href="#i-check"></use></svg></button>
 </form>
-<div class="account-sessions"><div class="account-subheading"><span>会话</span><span>演示设备</span></div><div class="account-session" data-account-session="current"><span aria-hidden="true" class="account-session-icon"><svg><use href="#i-grid"></use></svg></span><div><strong>此浏览器</strong><small>当前空间</small></div><span class="lg-badge">当前</span></div><div class="account-session" data-account-session="demo-mobile"><span aria-hidden="true" class="account-session-icon"><svg viewbox="0 0 24 24"><rect height="18" rx="3" width="12" x="6" y="3"></rect><path d="M10 18h4"></path></svg></span><div><strong>移动设备</strong><small>另一处演示会话</small></div><button class="account-text-button" data-account-action="revoke-session" type="button">移除</button></div></div>
-<button class="account-logout account-text-button" data-account-action="logout" type="button">退出演示账户<svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+<div class="account-sessions"><div class="account-subheading"><span>session</span><span>Demonstration equipment</span></div><div class="account-session" data-account-session="current"><span aria-hidden="true" class="account-session-icon"><svg><use href="#i-grid"></use></svg></span><div><strong>this browser</strong><small>current space</small></div><span class="lg-badge">current</span></div><div class="account-session" data-account-session="demo-mobile"><span aria-hidden="true" class="account-session-icon"><svg viewbox="0 0 24 24"><rect height="18" rx="3" width="12" x="6" y="3"></rect><path d="M10 18h4"></path></svg></span><div><strong>mobile device</strong><small>Another demo session</small></div><button class="account-text-button" data-account-action="revoke-session" type="button">Remove</button></div></div>
+<button class="account-logout account-text-button" data-account-action="logout" type="button">Log out of demo account<svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
 </section>
 </div>
 </div>
-<div class="account-footnote"><span>交互演示 · 当前页面中的账户体验</span><span aria-atomic="true" aria-live="polite" data-account-status="" role="status"></span></div>
+<div class="account-footnote"><span>interactive demonstration · Account experience on the current page</span><span aria-atomic="true" aria-live="polite" data-account-status="" role="status"></span></div>
 </div>
