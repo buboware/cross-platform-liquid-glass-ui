@@ -6,6 +6,7 @@ Dependency-free WebGL/CSS liquid glass UI kit. Works as a single-file bundle or 
 
 - `index.html` — Full component showcase with scroll-quality tuning (`balanced` vs `exact` during fast scroll).
 - `prism.html` — Full showcase with host bridge (`bridge.js`) and programmatic `window.PrismControls.create(...)` API.
+- [`fast.html`](fast.html) — Standalone Prism 37 Fast demo for forms, tables, and long lists. It samples the live backdrop through baked optical maps without runtime ray tracing.
 - `shell.html`, `components/` — Minimal shell template and individual component fragments (`buttons`, `selection`, `fields`, `adjustment`, `navigation`, `feedback`, `cards`, `dialogs`, `data`, `lists`, `search`, `calendar`, `files`, `account`, `record`, `spatial`, `application-states`).
 - `compose.py` — Build a lightweight single-file HTML page containing only the component groups you want.
 - `bridge.js`, `controls.js`, `motion.js` — Standalone scripts for host integration and spring motion.

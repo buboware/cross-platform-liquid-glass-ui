@@ -14,7 +14,7 @@ Native liquid-glass UI implementations for **C11**, **C++17**, **Python (PyQt6)*
 [![Java](https://img.shields.io/badge/Java-22%2B%20FFM-ed8b00.svg)](java/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-ESM%20%2B%20WebGL2-3178c6.svg)](ts/)
 
-[Live Demo](https://buboware.github.io/cross-platform-liquid-glass-ui/) · [npm](https://www.npmjs.com/package/prismglass) · [PyPI](https://pypi.org/project/prismglass-native/) · [Preview](#preview) · [Bindings](#bindings) · [Controls](#controls) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Limitations](#limitations) · [License](#license)
+[Live Demo](https://buboware.github.io/cross-platform-liquid-glass-ui/) · [Fast Demo](https://buboware.github.io/cross-platform-liquid-glass-ui/fast.html) · [npm](https://www.npmjs.com/package/prismglass) · [PyPI](https://pypi.org/project/prismglass-native/) · [Preview](#preview) · [Bindings](#bindings) · [Controls](#controls) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Limitations](#limitations) · [License](#license)
 
 </div>
 
@@ -167,7 +167,9 @@ const next = stepSpring(0, 0, 1, 1 / 60);
 
 DOM control helpers require the Web runtime. See the [TypeScript docs](ts/README.md).
 
-Open [`web/index.html`](web/index.html) or [`web/prism.html`](web/prism.html) directly in a browser. From a source checkout, compose a smaller bundle or run the TypeScript package tests:
+Open [`web/index.html`](web/index.html) or [`web/prism.html`](web/prism.html) directly in a browser. For tables, forms, and long lists, open [Prism 37 Fast](web/fast.html). It uses precomputed glass maps and live backdrop sampling without runtime ray tracing.
+
+From a source checkout, compose a smaller bundle or run the TypeScript package tests:
 
 ```sh
 cd ts && node --test test/dynamics.test.ts
